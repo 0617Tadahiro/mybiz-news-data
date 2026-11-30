@@ -44,7 +44,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h001"
+   "id": "h001",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -86,7 +90,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h002"
+   "id": "h002",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：MC（運営受託、2020年契約） ／ ブランド：Six Senses ／ 運営：IHG Japan Management（予定） ／ 所有：合同会社RICPJ2（ウェルス・マネジメントが匿名組合で全額出資、11月30日予定）",
@@ -132,7 +140,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h003"
+   "id": "h003",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "ブランド：Ella ／ 運営：ELLA Resorts（自社運営） ／ 所有：ELLA Resorts（H.I.G. Capitalのホテル投資部門）",
@@ -174,7 +186,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h004"
+   "id": "h004",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：リース（運営会社が建物を賃借、10月に解除） ／ 運営：未定（前の運営会社 Precise Tale Poggio alla Sala は解散手続き中） ／ 所有：Limestone Capital（前の所有者は Precise Hotels & Resorts）",
@@ -224,7 +240,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h005"
+   "id": "h005",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "ブランド：DoubleTree by Hilton ／ 運営：AAM 15 Management（所有者が自ら運営に関与） ／ 所有：AAM 15 Management（前の所有者は JPA Management）",
@@ -281,10 +301,15 @@
      "credit": "AAM 15 Management",
      "caption": "DoubleTree by Hilton Manchester Downtownの外観。茶色いれんが張りの高層の建物で、1階の入り口にひさしがあり、右下にDoubleTreeの看板が見える。",
      "section": "何が起きたか",
-     "kind": "引用"
+     "kind": "引用",
+     "render": false
     }
    ],
-   "id": "h006"
+   "id": "h006",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：自社保有（直営）／ ブランド：H10（暫定名「H10 Kette」）／ 運営：H10 Hotels ／ 所有：H10 Hotels",
@@ -325,8 +350,43 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
-   "id": "h007"
+   "quote_photos": [
+    {
+     "img": "https://www.hotelkette.com/wp-content/uploads/2023/10/H_KETTE_MG_6978_location-scaled.jpg",
+     "page": "https://www.hotelkette.com/location/",
+     "site": "Hotel Kette 公式サイト",
+     "credit": "Hotel Kette",
+     "caption": "Hotel Ketteの陸側の入り口。路地に面した白い壁の建物で、入り口の両脇に大きな植木鉢が置かれ、壁にホテル名の表札がある。",
+     "section": "何が起きたか",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.hotelkette.com/wp-content/uploads/2023/10/H_KETTE_MG_6913-Pano.jpg",
+     "page": "https://www.hotelkette.com/",
+     "site": "Hotel Kette 公式サイト",
+     "credit": "Hotel Kette",
+     "caption": "フロントのある玄関ホール。幾何学模様の多色の大理石の床と、木のカウンターが見える。",
+     "section": "何が起きたか",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.hotelkette.com/wp-content/uploads/2023/10/H_KETTE_MG_6871-Pano_header-scaled.jpg",
+     "page": "https://www.hotelkette.com/services/",
+     "site": "Hotel Kette 公式サイト",
+     "credit": "Hotel Kette",
+     "caption": "天窓のあるラウンジ。金色の柱が立ち、木の壁に大きな絵画が掛かり、ひじ掛けいすが並ぶ。",
+     "section": "仕組みと数字",
+     "kind": "引用",
+     "render": false
+    }
+   ],
+   "id": "h007",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：MC（運営受託。3軒をリースから転換）／ ブランド：Four Points by Sheraton・GRAVITY・Grand Josun ／ 運営：Josun Hotels & Resorts",
@@ -372,7 +432,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h008"
+   "id": "h008",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -422,7 +486,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h009"
+   "id": "h009",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：リース（賃貸借） ／ ブランド：L7（ロッテホテル） ／ 運営：ホテルロッテ ／ 所有：ロッテリート（L7 弘大）",
@@ -468,7 +536,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h010"
+   "id": "h010",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：リース（賃貸借） ／ ブランド：THE BANK ／ 運営：まちなか不動産 ／ 所有：佐賀銀行",
@@ -514,7 +586,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h011"
+   "id": "h011",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "ブランド：The Ritz-Carlton（Marriott）／ 所有：UC Investments（カリフォルニア大学の運用部門）",
@@ -560,7 +636,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h012"
+   "id": "h012",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：MC（運営受託）／ ブランド：The Leela ／ 運営：The Leela Palaces, Hotels and Resorts ／ 所有：Sheeraj Group（開発。ANIIDCOとの長期PPPコンセッション）",
@@ -606,7 +686,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h013"
+   "id": "h013",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -656,7 +740,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h014"
+   "id": "h014",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -701,7 +789,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h015"
+   "id": "h015",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -746,7 +838,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h016"
+   "id": "h016",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -791,7 +887,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h017"
+   "id": "h017",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "ブランド：Clinique La Prairie",
@@ -837,7 +937,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h018"
+   "id": "h018",
+   "photo_link": {
+    "url": "https://cliniquelaprairie.com/destinations/thailand-phuket/",
+    "site": "Clinique La Prairie 公式サイト（Phuket）"
+   }
   },
   {
    "structure": "契約形態：運営受託（別荘の持ち主から運営を受託） ／ ブランド：YAMATO Private Resort Club ／ 運営：YAMATO Hotel & Residence ／ 所有：各別荘のオーナー",
@@ -886,10 +990,15 @@
      "credit": "YAMATO Hotel & Residence",
      "caption": "旗艦拠点「YAMATO HARUMI」。黒い石張りの浴槽の奥に、照明に照らされた庭とテラスの椅子が見える。",
      "section": "何が起きたか",
-     "kind": "引用"
+     "kind": "引用",
+     "render": false
     }
    ],
-   "id": "h019"
+   "id": "h019",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -935,7 +1044,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h020"
+   "id": "h020",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -981,7 +1094,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h021"
+   "id": "h021",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "契約形態：MC（運営受託）／ ブランド：The Ritz-Carlton（Marriott）／ 運営：The Ritz-Carlton",
@@ -1026,8 +1143,23 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
-   "id": "h022"
+   "quote_photos": [
+    {
+     "img": "https://cache.marriott.com/content/dam/marriott-renditions/BCNRZ/bcnrz-exterior-0053-hor-wide.jpg",
+     "page": "https://www.ritzcarlton.com/en/hotels/bcnrz-hotel-arts-barcelona/photos/",
+     "site": "Hotel Arts Barcelona 公式サイト（The Ritz-Carlton）",
+     "credit": "Hotel Arts Barcelona",
+     "caption": "Casa dels Artistesが上層階に入るHotel Arts Barcelonaの外観",
+     "section": "何が起きたか",
+     "kind": "引用",
+     "render": false
+    }
+   ],
+   "id": "h022",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "運営：Hospitality X（運営・助言・投資を手がける会社）",
@@ -1068,8 +1200,33 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
-   "id": "h023"
+   "quote_photos": [
+    {
+     "img": "https://www.vjz.de/fileadmin/_processed_/6/b/csm_Aussenbereich_Vjz_13_b172fc5461.jpg",
+     "page": "https://www.vjz.de/impressionen",
+     "site": "Hotel Vier Jahreszeiten am Schluchsee 公式サイト",
+     "credit": "Hotel Vier Jahreszeiten am Schluchsee",
+     "caption": "Hotel Vier Jahreszeiten am Schluchseeの庭と建物",
+     "section": "何が起きたか",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.vjz.de/fileadmin/_processed_/0/4/csm_VJZ_Zum_Kuckuck_Location_14_171dc0590e.jpg",
+     "page": "https://www.vjz.de/familienhotel-schwarzwald/indoorspielplatz",
+     "site": "Hotel Vier Jahreszeiten am Schluchsee 公式サイト",
+     "credit": "Hotel Vier Jahreszeiten am Schluchsee",
+     "caption": "屋内遊び場「Zum Kuckuck」の休憩スペースと多目的コート",
+     "section": "何が起きたか",
+     "kind": "引用",
+     "render": false
+    }
+   ],
+   "id": "h023",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -1111,7 +1268,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h024"
+   "id": "h024",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -1157,7 +1318,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h025"
+   "id": "h025",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -1199,7 +1364,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h026"
+   "id": "h026",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   },
   {
    "structure": "",
@@ -1249,7 +1418,11 @@
     "owner": ""
    },
    "quote_photos": [],
-   "id": "h027"
+   "id": "h027",
+   "photo_link": {
+    "url": "",
+    "site": ""
+   }
   }
  ]
 }
