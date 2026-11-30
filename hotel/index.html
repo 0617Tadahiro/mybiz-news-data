@@ -104,7 +104,11 @@
   .ytframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .embedwrap{padding:12px 10px 2px;background:#fafafa;min-height:120px}
   .photobtn{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 18px 0;padding:11px;border-radius:12px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
-  .qfig{margin:1.2em 0 1.6em;padding:0;background:transparent}
+  .qfig{margin:1.2em 0 1.6em;padding:0;background:transparent;position:relative}
+  .qbadge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;pointer-events:none}
+  .qkind.qrender{border-color:#b9a36a;color:#8a6d1f}
+  .plink{display:block;margin:0 0 1.4em;padding:11px 14px;border:1px solid #c9ced6;border-radius:8px;color:#2d5a9a;font-size:14px;text-decoration:none;background:#fafbfc}
+  .plink small{display:block;color:#777;font-size:12px;margin-top:2px}
   .qfig img{display:block;width:100%;height:auto;background:#eee}
   .qfig figcaption{padding:7px 0 0;font-size:13px;line-height:1.65;color:#333}
   .qcap{display:block;color:#333;margin-bottom:2px}
@@ -325,7 +329,8 @@ window.playYT=playYT;
 function quoteFigure(q, hero){
   if(!q || !/^https:\/\//.test(q.img||"") || !/^https?:\/\//.test(q.page||"")) return "";
   const kind = q.kind==="プレス素材" ? "プレス素材" : "引用";
-  return `<figure class="qfig${hero?' qhero':''}"><img src="${esc(q.img)}" alt="${esc(q.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${q.caption?`<span class="qcap">${esc(q.caption)}</span>`:""}<span class="qsrc"><span class="qkind">${kind}</span>出典：<a href="${esc(q.page)}" target="_blank" rel="noopener">${esc(q.site||q.page)}</a>${q.credit?`（撮影・提供：${esc(q.credit)}）`:""}</span></figcaption></figure>`;
+  const isRender = q.render===true;
+  return `<figure class="qfig${hero?' qhero':''}">${isRender?'<span class="qbadge">完成予想図</span>':''}<img src="${esc(q.img)}" alt="${esc(q.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${q.caption?`<span class="qcap">${esc(q.caption)}</span>`:""}<span class="qsrc">${isRender?'<span class="qkind qrender">完成予想図・イメージ</span>':''}<span class="qkind">${kind}</span>出典：<a href="${esc(q.page)}" target="_blank" rel="noopener">${esc(q.site||q.page)}</a>${q.credit?`（撮影・提供：${esc(q.credit)}）`:""}</span></figcaption></figure>`;
 }
 function withQuotes(html, a){
   const hq = heroQuote(a);
@@ -437,6 +442,12 @@ function placeStruct(html,a){
   if(i>=0){ const j=html.indexOf("<h2>",i+5); return j>=0 ? html.slice(0,j)+box+html.slice(j) : html+box; }
   return html+box;
 }
+/* ====== 公式サイトの写真ページへのリンク（写真をコピーしない） ====== */
+function photoLink(a){
+  const l=a.photo_link||{};
+  if(!/^https:\/\//.test(l.url||"")) return "";
+  return `<a class="plink" href="${esc(l.url)}" target="_blank" rel="noopener">📷 公式サイトで写真を見る<small>${esc(l.site||l.url)}</small></a>`;
+}
 /* ====== 詳細 ====== */
 function openDetail(id){
   const a=ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id); if(!a)return;
@@ -450,7 +461,7 @@ function openDetail(id){
       <h1 class="dtitle">${esc(a.headline)}</h1>
       ${a.original_title?`<div class="otitle">原題：${esc(a.original_title)}</div>`:""}
       <div class="dmeta">${fmtd(a.datetime)}${a.region?`　${esc(a.region==="国内"?"国内":(a.country||"海外"))}`:""}${a.source_name?`　出典：${esc(a.source_name)}`:""}</div>
-      ${img}${credit}
+      ${img}${credit}${photoLink(a)}
       <div class="body">${placeStruct(embedAfterFirst(withQuotes(md(a.body), a), a), a)}</div>
       ${srcs?`<div class="sources"><h4>出典</h4>${srcs}</div>`:""}
       <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'★ 保存済み':'☆ 保存する'}</button></div>
