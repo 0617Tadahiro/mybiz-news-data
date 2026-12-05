@@ -116,6 +116,12 @@
   .qsrc a{color:#666}
   .qkind{display:inline-block;font-size:10px;font-weight:700;border:1px solid #c9ced6;border-radius:6px;padding:0 5px;margin-right:6px;color:#6b7480}
   .qfig.qhero{margin:0 0 1.6em}
+  /* 自作の図・グラフ（記事の数字をもとに作成） */
+  .gfig{margin:1.4em 0 1.8em;padding:0}
+  .gfig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+  .gfig figcaption{padding:7px 0 0;font-size:13px;line-height:1.65;color:#333}
+  .gfig .gsrc{display:block;color:#888;font-size:12px}
+  .gfig .gkind{display:inline-block;background:var(--chipbg);color:#39424f;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px}
   .efig{margin:16px -18px 18px;padding:0}
   .efig .credit{padding:6px 18px 0}
   .datetabs{max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:2px 12px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -347,6 +353,25 @@ function withQuotes(html, a){
   return parts.join("<h2>");
 }
 
+/* ====== 自作の図・グラフ：news/figs/ の SVG を本文の該当見出しの下に差し込む ====== */
+function graphFigure(g){
+  if(!g || !/^figs\/[A-Za-z0-9_.-]+\.svg$/.test(g.src||"")) return "";
+  return `<figure class="gfig"><img src="${esc(g.src)}" alt="${esc(g.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${g.caption?`<span class="qcap">${esc(g.caption)}</span>`:""}<span class="gsrc"><span class="gkind">図</span>出典：${esc(g.source||"")}をもとに作成</span></figcaption></figure>`;
+}
+function withFigures(html, a){
+  const gs = Array.isArray(a.figures) ? a.figures : [];
+  if(!gs.length) return html;
+  const parts = html.split("<h2>");
+  for(const g of gs){
+    const fig = graphFigure(g); if(!fig) continue;
+    const sec = String(g.section||"").replace(/^#+\s*/,"").trim();
+    let j = sec ? parts.findIndex((x,i) => i>0 && x.startsWith(sec)) : -1;
+    if(j < 1) j = parts.length > 1 ? 1 : 0;
+    parts[j] += fig;
+  }
+  return parts.join("<h2>");
+}
+
 /* ====== 公式サイトの写真を優先（1枚目を記事トップに。動画・投稿は本文へ回す） ====== */
 function heroQuote(a){
   const qs = Array.isArray(a.quote_photos) ? a.quote_photos : [];
@@ -462,7 +487,7 @@ function openDetail(id){
       ${a.original_title?`<div class="otitle">原題：${esc(a.original_title)}</div>`:""}
       <div class="dmeta">${fmtd(a.datetime)}${a.region?`　${esc(a.region==="国内"?"国内":(a.country||"海外"))}`:""}${a.source_name?`　出典：${esc(a.source_name)}`:""}</div>
       ${img}${credit}${photoLink(a)}
-      <div class="body">${placeStruct(embedAfterFirst(withQuotes(md(a.body), a), a), a)}</div>
+      <div class="body">${placeStruct(embedAfterFirst(withFigures(withQuotes(md(a.body), a), a), a), a)}</div>
       ${srcs?`<div class="sources"><h4>出典</h4>${srcs}</div>`:""}
       <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'★ 保存済み':'☆ 保存する'}</button></div>
     </div>`;
