@@ -130,6 +130,8 @@
   .datetabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
   .note{background:#FBF7EC;border-top:2px solid #C9A85C;padding:12px 16px 4px;margin:1.2em 0 1.6em}
   .note .nlabel{display:block;font-size:12.5px;font-weight:700;color:#9A7A2E;letter-spacing:.08em;margin-bottom:4px}
+  .note .nlogo{display:block;height:24px;width:auto;max-width:60%;margin:2px 0 6px;object-fit:contain}
+  .note .ncredit{display:block;font-size:11px;color:#9aa0a6;margin:-2px 0 10px}
   .note .nttl{display:block;font-weight:700;font-size:16.5px;color:#333;margin-bottom:4px}
   .note p{font-size:16.5px;line-height:1.85;margin:0 0 .7em}
   .terms{background:#F3F5F8;border-left:3px solid #8C97A6;padding:10px 14px 4px;margin:-.3em 0 1.4em}
@@ -189,10 +191,12 @@ function ago(iso){ if(!iso)return""; const d=new Date(iso); const s=(Date.now()-
 function fmtd(iso){ if(!iso)return""; const d=new Date(iso); if(isNaN(d))return (iso||"").slice(0,10); return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`; }
 function fmt(iso){ if(!iso)return""; const d=new Date(iso); if(isNaN(d))return iso.slice(0,10); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; }
 
-function md(src){
-  const lines=(src||"").split(/\r?\n/); let html=""; let inList=false; let inNote=false; let inTerms=false;
+function md(src, art){
+  const lines=(src||"").split(/\r?\n/); let html=""; let inList=false; let inNote=false; let inTerms=false; let noteCredit="";
+  /* 会社の補足に添えるロゴ（記事データの note_logos。logos/ に撮りためた公式サイトのロゴだけ） */
+  const noteLogo=t=>((art&&Array.isArray(art.note_logos))?art.note_logos:[]).find(x=>x&&x.note===t&&/^logos\/[a-z0-9-]+\.png$/.test(x.file||""));
   const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
-  const endNote=()=>{ if(inNote){ html+="</div>"; inNote=false; } };
+  const endNote=()=>{ if(inNote){ html+=noteCredit+"</div>"; inNote=false; noteCredit=""; } };
   const endTerms=()=>{ if(inTerms){ html+="</div>"; inTerms=false; } };
   for(let ln of lines){
     if(/^\s*\*\*体制\*\*\s*$/.test(ln)){ if(inList){html+="</ul>";inList=false;} endNote(); endTerms(); html+="<!--STRUCT-->"; continue; }
@@ -200,7 +204,7 @@ function md(src){
     if(tm){ if(inList){html+="</ul>";inList=false;} endNote(); if(!inTerms){ html+='<div class="terms"><span class="tlabel">用語</span>'; inTerms=true; } html+="<p><b>"+inline(tm[1])+"</b>："+inline(tm[2])+"</p>"; continue; }
     endTerms();
     const nm = ln.match(/^\s*\*\*補足\*\*\s*[：:]\s*(?:〈([^〉]+)〉)?\s*(.*)$/);
-    if(nm){ if(inList){html+="</ul>";inList=false;} endNote(); html+='<div class="note"><span class="nlabel">補足</span>'+(nm[1]?'<span class="nttl">'+inline(nm[1])+'</span>':'')+(nm[2]?"<p>"+inline(nm[2])+"</p>":""); inNote=true; continue; }
+    if(nm){ if(inList){html+="</ul>";inList=false;} endNote(); const lg=nm[1]?noteLogo(nm[1]):null; html+='<div class="note"><span class="nlabel">補足</span>'+(lg?'<img class="nlogo" src="'+esc(lg.file)+'" alt="'+esc(lg.name||"")+'" loading="lazy">':'')+(nm[1]?'<span class="nttl">'+inline(nm[1])+'</span>':'')+(nm[2]?"<p>"+inline(nm[2])+"</p>":""); noteCredit=lg?'<span class="ncredit">ロゴ：'+esc(lg.name||"")+'（'+esc(lg.from||"公式サイト")+'）</span>':""; inNote=true; continue; }
     if(inNote && (/^\s*$/.test(ln) || /^\s*#{2,3}\s+/.test(ln))) endNote();
     if(inNote){ html+="<p>"+inline(ln.replace(/^[\s　]+/,""))+"</p>"; continue; }
     if(/^\s*##\s+/.test(ln)){ if(inList){html+="</ul>";inList=false;} html+="<h2>"+inline(ln.replace(/^\s*##\s+/,""))+"</h2>"; continue; }
@@ -489,7 +493,7 @@ function openDetail(id){
       ${a.original_title?`<div class="otitle">原題：${esc(a.original_title)}</div>`:""}
       <div class="dmeta">${fmtd(a.datetime)}${a.region?`　${esc(a.region==="国内"?"国内":(a.country||"海外"))}`:""}${a.source_name?`　出典：${esc(a.source_name)}`:""}</div>
       ${img}${credit}${photoLink(a)}
-      <div class="body">${placeStruct(embedAfterFirst(withFigures(withQuotes(md(a.body), a), a), a), a)}</div>
+      <div class="body">${placeStruct(embedAfterFirst(withFigures(withQuotes(md(a.body, a), a), a), a), a)}</div>
       ${srcs?`<div class="sources"><h4>出典</h4>${srcs}</div>`:""}
       <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'★ 保存済み':'☆ 保存する'}</button></div>
     </div>`;
