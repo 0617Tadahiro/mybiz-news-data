@@ -171,7 +171,16 @@
      "caption": "持ち主のCLASが、ブランドのAccorとはフランチャイズ契約を、運営のTrilogy Hotelsとは運営の契約を別々に結ぶ形を示す。金額は公表されていない。",
      "source": "Hotel Management、Travel Weekly Australia",
      "section": "仕組みと数字",
-     "logos": []
+     "logos": [
+      {
+       "name": "Accor",
+       "from": "公式サイト"
+      },
+      {
+       "name": "Trilogy Hotels",
+       "from": "公式サイト"
+      }
+     ]
     }
    ]
   },

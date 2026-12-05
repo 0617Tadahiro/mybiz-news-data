@@ -7,9 +7,9 @@
 
 使い方（図を作る Python から）:
     from logo_embed import logo_image
-    svg += logo_image("hotel/logos/example.svg", x=40, y=100, h=26)   # 高さ26pxで、幅は元の比率どおり
+    svg += logo_image("hotel/logos/example.png", x=40, y=100, h=26)   # 高さ26pxで、幅は元の比率どおり
 コマンドで確かめる:
-    python3 tools/logo_embed.py hotel/logos/example.svg 40 100 26
+    python3 tools/logo_embed.py hotel/logos/example.png 40 100 26
 """
 import base64, re, struct, sys
 

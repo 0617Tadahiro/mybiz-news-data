@@ -1,4 +1,23 @@
 {
-  "note": "図に添える会社ロゴの台帳。取得元は会社公式サイトの報道向けページ（ロゴのダウンロードがある所）かウィキメディア・コモンズだけ。ロゴは加工しない。",
-  "logos": []
+  "note": "図に添える会社ロゴの台帳。会社の公式サイトに今表示されているロゴを、ブラウザ（Playwright）でそのまま撮影したもの（ダウンロードはしない）。ロゴは加工しない。",
+  "logos": [
+    {
+      "file": "logos/accor.png",
+      "company": "Accor",
+      "from": "公式サイト",
+      "page": "https://group.accor.com/en",
+      "method": "公式サイトのフッターに表示されているロゴ（/_next/static/media/accor-logo.2_z53pbi7ds4u.svg）を、白地に置いてそのまま撮影（フッターの背景画像がこの環境では読み込めないため）",
+      "retrieved": "2026-12-05",
+      "notes": "2019年からのロゴ（金色のAと鳥、ACCOR）"
+    },
+    {
+      "file": "logos/trilogy-hotels.png",
+      "company": "Trilogy Hotels",
+      "from": "公式サイト",
+      "page": "https://trilogyhotels.com.au/",
+      "method": "トップページのフッターのロゴを撮影（緑の地に白の表示のまま）",
+      "retrieved": "2026-12-05",
+      "notes": ""
+    }
+  ]
 }
