@@ -54,7 +54,16 @@
     "url": "https://jalauberge.jal.co.jp/furano/",
     "site": "JALオーベルジュ富良野 公式サイト"
    },
-   "id": "h001"
+   "id": "h001",
+   "figures": [
+    {
+     "src": "figs/2026-12-05-h001-1.svg",
+     "caption": "JALオーベルジュ富良野で、建物の保有・ブランドと販売・日々の運営・土地と地域の連携を、4者が分けて受け持つ関係を示す。",
+     "source": "日本管財ホールディングスの発表、JAL・中富良野町・日動の共同リリース、Aviation Wire",
+     "section": "背景",
+     "logos": []
+    }
+   ]
   },
   {
    "structure": "",
@@ -101,7 +110,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h002"
+   "id": "h002",
+   "figures": []
   },
   {
    "structure": "契約形態：FC ／ ブランド：Pullman・Mercure（Accor）／ 運営：Trilogy Hotels（サードパーティ）／ 所有：CapitaLand Ascott Trust",
@@ -154,7 +164,16 @@
     "url": "",
     "site": ""
    },
-   "id": "h003"
+   "id": "h003",
+   "figures": [
+    {
+     "src": "figs/2026-12-05-h003-1.svg",
+     "caption": "持ち主のCLASが、ブランドのAccorとはフランチャイズ契約を、運営のTrilogy Hotelsとは運営の契約を別々に結ぶ形を示す。金額は公表されていない。",
+     "source": "Hotel Management、Travel Weekly Australia",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ]
   },
   {
    "structure": "ブランド：Trademark Collection by Wyndham ／ 運営：HEI（ホテル運営会社）／ 所有：Woodvale",
@@ -202,7 +221,8 @@
     "url": "https://courtlandgrandhotel.com/about/gallery/",
     "site": "Courtland Grand Hotel 公式サイト"
    },
-   "id": "h004"
+   "id": "h004",
+   "figures": []
   },
   {
    "structure": "",
@@ -251,7 +271,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h005"
+   "id": "h005",
+   "figures": []
   },
   {
    "structure": "",
@@ -300,7 +321,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h006"
+   "id": "h006",
+   "figures": []
   },
   {
    "structure": "",
@@ -363,7 +385,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h007"
+   "id": "h007",
+   "figures": []
   },
   {
    "structure": "",
@@ -427,7 +450,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h008"
+   "id": "h008",
+   "figures": []
   },
   {
    "structure": "",
@@ -481,7 +505,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h009"
+   "id": "h009",
+   "figures": []
   },
   {
    "structure": "",
@@ -533,7 +558,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h010"
+   "id": "h010",
+   "figures": []
   },
   {
    "structure": "ブランド：Hotel101 ／ 運営：Hotel101のグループ ／ 所有：客室ごとに購入した投資家（分譲）",
@@ -597,7 +623,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h011"
+   "id": "h011",
+   "figures": []
   },
   {
    "structure": "ブランド：Compass Hotels by Margaritaville ／ 所有：RLJ Lodging Trust",
@@ -645,7 +672,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h012"
+   "id": "h012",
+   "figures": []
   },
   {
    "structure": "運営：InJourney（国有の観光持株会社）／ 所有：各国有企業（BUMN）から InJourney へ集約中（45軒が条件付き売買契約）",
@@ -692,7 +720,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h013"
+   "id": "h013",
+   "figures": []
   },
   {
    "structure": "",
@@ -739,7 +768,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h014"
+   "id": "h014",
+   "figures": []
   },
   {
    "structure": "",
@@ -789,7 +819,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h015"
+   "id": "h015",
+   "figures": []
   },
   {
    "structure": "",
@@ -843,7 +874,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h016"
+   "id": "h016",
+   "figures": []
   },
   {
    "structure": "契約形態：FC（Accor）／ ブランド：ibis Styles ／ 運営：DHO Deutsche Hotel Operations（サードパーティ、Honestisグループ）／ 所有：Berlinovo系のファンド（LBB Fonds 4）",
@@ -894,7 +926,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h017"
+   "id": "h017",
+   "figures": []
   },
   {
    "structure": "",
@@ -948,7 +981,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h018"
+   "id": "h018",
+   "figures": []
   },
   {
    "structure": "",
@@ -1002,7 +1036,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h019"
+   "id": "h019",
+   "figures": []
   },
   {
    "structure": "",
@@ -1056,7 +1091,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h020"
+   "id": "h020",
+   "figures": []
   },
   {
    "structure": "契約形態：リース（賃貸借）／ 運営：Belvilla Deutschland（Prism傘下）／ 所有：Pandox",
@@ -1108,7 +1144,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h021"
+   "id": "h021",
+   "figures": []
   },
   {
    "structure": "",
@@ -1158,7 +1195,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h022"
+   "id": "h022",
+   "figures": []
   },
   {
    "structure": "",
@@ -1208,7 +1246,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h023"
+   "id": "h023",
+   "figures": []
   },
   {
    "structure": "",
@@ -1255,7 +1294,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h024"
+   "id": "h024",
+   "figures": []
   },
   {
    "structure": "",
@@ -1305,7 +1345,8 @@
     "url": "",
     "site": ""
    },
-   "id": "h025"
+   "id": "h025",
+   "figures": []
   }
  ]
 }
