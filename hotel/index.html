@@ -356,7 +356,9 @@ function withQuotes(html, a){
 /* ====== 自作の図・グラフ：news/figs/ の SVG を本文の該当見出しの下に差し込む ====== */
 function graphFigure(g){
   if(!g || !/^figs\/[A-Za-z0-9_.-]+\.svg$/.test(g.src||"")) return "";
-  return `<figure class="gfig"><img src="${esc(g.src)}" alt="${esc(g.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${g.caption?`<span class="qcap">${esc(g.caption)}</span>`:""}<span class="gsrc"><span class="gkind">図</span>出典：${esc(g.source||"")}をもとに作成</span></figcaption></figure>`;
+  // 図に会社のロゴを添えたときは、どの会社のロゴをどこから取ったかを出典に並べる（例：ロゴ：〇〇（公式サイト））
+  const logos = (Array.isArray(g.logos)?g.logos:[]).filter(x=>x&&x.name).map(x=>esc(x.name)+(x.from?`（${esc(x.from)}）`:"")).join("、");
+  return `<figure class="gfig"><img src="${esc(g.src)}" alt="${esc(g.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${g.caption?`<span class="qcap">${esc(g.caption)}</span>`:""}<span class="gsrc"><span class="gkind">図</span>出典：${esc(g.source||"")}をもとに作成${logos?`。ロゴ：${logos}`:""}</span></figcaption></figure>`;
 }
 function withFigures(html, a){
   const gs = Array.isArray(a.figures) ? a.figures : [];
