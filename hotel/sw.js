@@ -1,5 +1,5 @@
 // Hotel Insight service worker（/hotel/ 配下だけを担当）
-const CACHE = "hotel-insight-v1";
+const CACHE = "hotel-insight-v2";
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
