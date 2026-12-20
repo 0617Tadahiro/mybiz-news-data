@@ -137,6 +137,7 @@ def main(argv):
     d = {"generated_at": now, "app": "Hotel Insight", "version": 1, "note": NOTE,
          "articles": [{k: v for k, v in o.items() if k != "_from"} for o in arts]}
     json.dump(d, open(os.path.join(work, "issue.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("issue.json を書きました。" + ("PROB があるので終了コード1です（PROB を直して再実行する。--order の有無は関係ない）" if bad else "PROB なし"))
     return bad
 
 
