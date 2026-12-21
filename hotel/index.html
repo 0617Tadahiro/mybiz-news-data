@@ -512,8 +512,12 @@ function enHTML(a){
   const e=a.en, words=[];
   const inl=t=>esc(t).replace(/\[\[([^|\]]+)\|([^|\]]*)(?:\|([^\]]*))?\]\]/g,(m,w,mean,ipa)=>{words.push([w,mean,ipa||""]);return '<span class="ew" data-m="'+mean+'" data-i="'+(ipa||"")+'">'+w+'</span>';}).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
   const J=[]; a._enja=J;
+  /* 日本語の本文を文に分ける（tools/en_check.py の ja_sentences と同じ分け方）。{{3}}・{{3-4}} はこの番号 */
+  const JS=[]; String(a.body||"").split(/\r?\n/).forEach(l=>{ if(!l.trim()||/^##\s/.test(l)||/^\*\*体制\*\*\s*$/.test(l)) return;
+    (l.replace(/^\*\*(用語|補足)\*\*：〈[^〉]*〉/,"").replace(/\*\*/g,"").match(/[^。]+。?/g)||[]).forEach(x=>{ if(x.trim()) JS.push(x); }); });
+  const jaOf=j=>{ const r=String(j).match(/^\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*$/); if(!r) return j; const a1=+r[1], a2=+(r[2]||r[1]); return JS.slice(a1-1,a2).join(""); };
   /* 英文のまとまりの後ろの {{日本語}}：英文をタップすると、その下にもとの日本語の文が出る */
-  const sent=t=>{ let out="", last=0; String(t).replace(/\{\{([^}]*)\}\}/g,(m,j,off)=>{ out+='<span class="eg" data-k="'+J.length+'">'+inl(String(t).slice(last,off))+'</span>'; J.push(j); last=off+m.length; return m; }); return out+inl(String(t).slice(last)); };
+  const sent=t=>{ let out="", last=0; String(t).replace(/\{\{([^}]*)\}\}/g,(m,j,off)=>{ out+='<span class="eg" data-k="'+J.length+'">'+inl(String(t).slice(last,off))+'</span>'; J.push(jaOf(j)); last=off+m.length; return m; }); return out+inl(String(t).slice(last)); };
   let html="", inNote=false, inTerms=false;
   const endNote=()=>{ if(inNote){ html+="</div>"; inNote=false; } }, endTerms=()=>{ if(inTerms){ html+="</div>"; inTerms=false; } };
   for(const ln of String(e.body||"").split(/\r?\n/)){
