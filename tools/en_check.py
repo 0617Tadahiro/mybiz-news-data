@@ -6,8 +6,7 @@
   ほかのスクリプトからは check_en(記事, レベル) を呼ぶ（問題のリストを返す）。
 レベルは hotel/en_style.md か news/en_style.md の「現在のレベル: N」を読む。
 決まりは en_style.md。全記事に en を付け、日本語の本文の見出し・用語・補足の箱を同じ数だけ英語にする。
-英文のまとまりごとに、もとになった日本語の文の番号を {{3}}・{{3-4}} のように後ろに付ける（アプリで英文をタップすると、その日本語の文が出る）。
-  python3 tools/en_check.py --ja <ファイル> <記事のidか番号>  … 日本語の本文を文に分けて番号付きで出す（番号はこれに合わせる）
+英文のまとまりごとに、もとの日本語の文をそのまま {{ }} で後ろに付ける（アプリで英文をタップすると出る）。
 問題があれば PROB 行を出して終了コード1。
 """
 import json, os, re, sys
@@ -111,40 +110,31 @@ def norm(t):
     return re.sub(r"\s|\*\*", "", t)
 
 
-def ja_sentences(jb):
-    """日本語の本文を文に分けて番号を振る（アプリの news/index.html・hotel/index.html の jaSents と同じ分け方）。"""
-    out = []
-    for l in jb.split("\n"):
-        if not l.strip() or l.startswith("## ") or re.match(r"^\*\*体制\*\*\s*$", l):
-            continue
-        l = re.sub(r"^\*\*(用語|補足)\*\*：〈[^〉]*〉", "", l).replace("**", "")
-        out += [x for x in re.findall(r"[^。]+。?", l) if x.strip()]
-    return out
-
-
 def check_ja(b, jb):
-    """英文のまとまりの後ろの {{番号}}（日本語の本文の何文目か。{{3-4}} のように範囲も可）が、
-    1文目から最後の文まで、抜けも重なりもなく順番どおりに並んでいるか。"""
-    p, nxt = [], 1
-    js = ja_sentences(jb)
+    """英文のまとまりの後ろの {{日本語}} が、日本語の本文の文をそのまま順番どおりに写したものか。"""
+    p, pos = [], 0
+    jn = norm(jb)
     for l in b.split("\n"):
         if not l.strip() or l.startswith("## "):
             continue
         t = re.sub(r"^\*\*(Term|Note)\*\*: 〈[^〉]*〉", "", l)
         tail = JA.split(t)[-1]
         if words(GLOSS.sub(lambda m: m.group(1), tail)):
-            p.append("{{番号}} が付いていない英文がある: " + tail.strip()[:40])
+            p.append("{{日本語}} が付いていない英文がある: " + tail.strip()[:40])
         for m in JA.finditer(t):
-            r = re.fullmatch(r"\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*", m.group(1))
-            if not r:
-                p.append("{{%s}} は日本語の文の番号（例 {{3}} {{3-4}}）にする" % m.group(1)[:20]); continue
-            a1, a2 = int(r.group(1)), int(r.group(2) or r.group(1))
-            if a1 != nxt or a2 < a1:
-                p.append("{{%s}} の番号が飛んでいるか前後している（ここは %d から）" % (m.group(1), nxt))
-            nxt = max(nxt, a2 + 1)
-    if nxt - 1 != len(js):
-        p.append("日本語の文は %d 文あるのに、{{番号}} は %d 文目までしか無い（多すぎる）" % (len(js), nxt - 1)
-                 if nxt - 1 < len(js) else "日本語の文は %d 文なのに {{番号}} が %d まである" % (len(js), nxt - 1))
+            j = norm(m.group(1))
+            k = jn.find(j, pos)
+            if not j:
+                p.append("{{}} が空")
+            elif k < 0:
+                p.append("{{%s}} が日本語の本文にそのまま無いか、順番が前後している" % m.group(1)[:25])
+            else:
+                pos = k + len(j)
+    body = "\n".join(re.sub(r"^\*\*(用語|補足)\*\*：〈[^〉]*〉", "", l) for l in jb.split("\n")
+                     if l.strip() and not l.startswith("## ") and not re.match(r"^\*\*体制\*\*\s*$", l))
+    got = sum(len(norm(m.group(1))) for m in JA.finditer(b))
+    if got < len(norm(body)) * 0.95:
+        p.append("{{日本語}} が日本語の本文の%d%%しか無い（全部の文を当てる）" % (got * 100 // max(1, len(norm(body)))))
     return p
 
 
@@ -156,14 +146,6 @@ def stats(a):
 
 
 def main():
-    if sys.argv[1] == "--ja":
-        d = json.load(open(sys.argv[2], encoding="utf-8"))
-        arts = d["articles"] if isinstance(d, dict) else d
-        k = sys.argv[3]
-        a = next((x for x in arts if x.get("id") == k), None) or arts[int(k) - 1]
-        for n, t in enumerate(ja_sentences(a["body"]), 1):
-            print(n, t)
-        return
     d = json.load(open(sys.argv[1], encoding="utf-8"))
     arts = d["articles"] if isinstance(d, dict) else d
     lv, bad = level(), 0
