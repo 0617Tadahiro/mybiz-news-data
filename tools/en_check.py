@@ -6,6 +6,7 @@
   ほかのスクリプトからは check_en(記事, レベル) を呼ぶ（問題のリストを返す）。
 レベルは hotel/en_style.md か news/en_style.md の「現在のレベル: N」を読む。
 決まりは en_style.md。全記事に en を付け、日本語の本文の見出し・用語・補足の箱を同じ数だけ英語にする。
+英文のまとまりごとに、もとの日本語の文をそのまま {{ }} で後ろに付ける（アプリで英文をタップすると出る）。
 問題があれば PROB 行を出して終了コード1。
 """
 import json, os, re, sys
@@ -15,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = {1: (15, 26, 1.5, 3.5), 2: (20, 32, 1.0, 2.5), 3: (25, 40, 0.8, 2.0), 4: (30, 50, 0.4, 1.5)}
 HEADS = {"何が起きたか": "What happened", "背景": "Background", "仕組みと数字": "How it works",
          "日本のホテルへの影響": "What it means for hotels in Japan", "本で読み解く": "What the book says"}
+JA = re.compile(r"\{\{([^}]*)\}\}")
 GLOSS = re.compile(r"\[\[([^|\]]+)\|([^|\]]*)(?:\|([^\]]*))?\]\]")
 
 
@@ -29,6 +31,7 @@ def level():
 
 
 def plain(t):
+    t = JA.sub("", t)
     t = GLOSS.sub(lambda m: m.group(1), t)
     return re.sub(r"\*\*(Term|Note)\*\*:\s*〈([^〉]*)〉", r"\2.", t).replace("**", "")
 
@@ -67,7 +70,7 @@ def check_en(a, lv=None):
     for l in b.split("\n"):
         if re.match(r"^\*\*(Term|Note)\*\*", l) and not re.match(r"^\*\*(Term|Note)\*\*: 〈[^〉]+〉 ?\S", l):
             p.append("箱の形: " + l[:40])
-        if re.search(r"[ぁ-んァ-ヶ一-龠]", GLOSS.sub("", l).replace("〈", "").replace("〉", "")):
+        if re.search(r"[ぁ-んァ-ヶ一-龠]", JA.sub("", GLOSS.sub("", l)).replace("〈", "").replace("〉", "")):
             p.append("英文に日本語が混じっている: " + l[:40])
     gl = GLOSS.findall(b)
     seen = set()
@@ -99,6 +102,39 @@ def check_en(a, lv=None):
     for y in set(re.findall(r"\b(19\d\d|20\d\d)\b", plain(b))):
         if y not in jb:
             p.append("年 %s が日本語の本文に無い（数字を確かめる）" % y)
+    p += check_ja(b, jb)
+    return p
+
+
+def norm(t):
+    return re.sub(r"\s|\*\*", "", t)
+
+
+def check_ja(b, jb):
+    """英文のまとまりの後ろの {{日本語}} が、日本語の本文の文をそのまま順番どおりに写したものか。"""
+    p, pos = [], 0
+    jn = norm(jb)
+    for l in b.split("\n"):
+        if not l.strip() or l.startswith("## "):
+            continue
+        t = re.sub(r"^\*\*(Term|Note)\*\*: 〈[^〉]*〉", "", l)
+        tail = JA.split(t)[-1]
+        if words(GLOSS.sub(lambda m: m.group(1), tail)):
+            p.append("{{日本語}} が付いていない英文がある: " + tail.strip()[:40])
+        for m in JA.finditer(t):
+            j = norm(m.group(1))
+            k = jn.find(j, pos)
+            if not j:
+                p.append("{{}} が空")
+            elif k < 0:
+                p.append("{{%s}} が日本語の本文にそのまま無いか、順番が前後している" % m.group(1)[:25])
+            else:
+                pos = k + len(j)
+    body = "\n".join(re.sub(r"^\*\*(用語|補足)\*\*：〈[^〉]*〉", "", l) for l in jb.split("\n")
+                     if l.strip() and not l.startswith("## ") and not re.match(r"^\*\*体制\*\*\s*$", l))
+    got = sum(len(norm(m.group(1))) for m in JA.finditer(b))
+    if got < len(norm(body)) * 0.95:
+        p.append("{{日本語}} が日本語の本文の%d%%しか無い（全部の文を当てる）" % (got * 100 // max(1, len(norm(body)))))
     return p
 
 
