@@ -39,7 +39,12 @@
 - photo_link：写真が無い記事で主役施設の公式サイトに写真ページがあれば `{"url","site":"◯◯ 公式サイト"}`（200確認）。無ければ `{"url":"","site":""}`。
 - media：当事者の公式YouTube（oembed が200のものだけ：`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`）。無ければ `{"type":"","id":"","url":"","owner":""}`。
 
+## English 版（全記事。2026-12-22から）
+- 日本語の記事を1本書き終えて --check を通したら、すぐにその記事の英語版を書いて "en" に入れる。`hotel/en_style.md` を最初に1回読み、その「現在のレベル」と決まりのとおりに書く。見本は `tools/en_example.json`（読書カード新聞の記事だが書き方は同じ）。
+- 日本語の body を上から順に全部英語にする（見出し・段落・用語と補足の箱を同じ数・同じ順番で。`**体制**` の行は置かない）。英語版のための新しい調べ物はしない。日本語記事にない事実を足さない。
+- `--check` は English 版も調べる（tools/en_check.py）。PROB が出なくなるまで直す。
+
 ## 出力
-`<作業フォルダ>/<記号>.json` に `{"articles":[...]}`（id は入れない）。キー：headline（35字程度）, original_title, summary_short（1〜2行）, summary_long（4〜6文）, body, structure, source_name, source_url, sources[{name,url}], region（"海外"|"国内"）, country, category（AI・テック／予約・流通／収益・価格／人材・運営／ゲスト・旅行者／ブランド・経営／不動産・投資／規制・サステナ）, tags, datetime（元記事の公開日時 ISO8601）, image_url, image_credit, image_source_url, media, quote_photos, photo_link, trend（true＝複数の媒体が報じた話題）。
+`<作業フォルダ>/<記号>.json` に `{"articles":[...]}`（id は入れない）。キー：headline（35字程度）, original_title, summary_short（1〜2行）, summary_long（4〜6文）, body, structure, source_name, source_url, sources[{name,url}], region（"海外"|"国内"）, country, category（AI・テック／予約・流通／収益・価格／人材・運営／ゲスト・旅行者／ブランド・経営／不動産・投資／規制・サステナ）, tags, datetime（元記事の公開日時 ISO8601）, image_url, image_credit, image_source_url, media, quote_photos, photo_link, trend（true＝複数の媒体が報じた話題）, en（English 版 {"level","headline","body"}）。
 書き終えたら `python3 /home/user/mybiz-news-data/tools/hotel_assemble.py <作業フォルダ> --check <記号>` で自分の記事を機械チェックし、PROB が出なくなるまで直す。出典URLの200も確かめる。
-最後の報告（短く）：記事ごとの見出し・カテゴリ・AI主役か・最先端か・trend か・出典数・body字数、判断が分かれる点、見送った候補、取得できなかった媒体、次版への申し送り（未使用の候補と新しく使えた経路）。
+最後の報告（短く）：記事ごとの見出し・カテゴリ・AI主役か・最先端か・trend か・出典数・body字数・英語の語数、判断が分かれる点、見送った候補、取得できなかった媒体、次版への申し送り（未使用の候補と新しく使えた経路）。

@@ -6,10 +6,13 @@
   python3 tools/hotel_assemble.py <作業フォルダ> [--order 3,1,2,...] … 作業フォルダの大文字1字の .json（{"articles":[...]}）を全部まとめる
     --order は、まとめた順の番号（1始まり）を重要な順に並べたもの。省くと担当ごとに1本ずつ交互に並べる。
 出力: <作業フォルダ>/issue.json（そのまま hotel/articles.json に置ける形。generated_at は今の日本時間）
+English 版（en）も tools/en_check.py で調べる（hotel/en_style.md）。
 用語・補足の箱の〈〉抜け（「**用語**：語　説明」の形）は自動で直す。
 問題があれば PROB 行を出して終了コード1（issue.json は書く）。
 """
 import json, glob, os, re, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import en_check
 from collections import Counter
 
 KEYS = ["headline", "original_title", "summary_short", "summary_long", "body", "structure", "source_name", "source_url",
@@ -65,6 +68,7 @@ def check(o, prev):
     if o["source_url"] in prev: p.append("主要出典が過去版と重複")
     for x in o["quote_photos"]:
         if x.get("render") and "完成予想図" not in x.get("caption", ""): p.append("render の caption に「完成予想図」が無い")
+    p += ["English 版: " + x for x in en_check.check_en(o)]
     return p
 
 
@@ -83,6 +87,7 @@ def load(work, sym):
             o["source_url"] = o["sources"][0].get("url", ""); o["source_name"] = o["sources"][0].get("name", "")
         o["body"] = fixboxes(o["body"])
         o["trend"] = bool(a.get("trend", False))
+        if a.get("en"): o["en"] = a["en"]
         o["_from"] = sym
         out.append(o)
     return out
@@ -130,6 +135,8 @@ def main(argv):
     ai = [o["headline"] for o in arts if re.search(AIRE, o["headline"] + o["summary_short"], re.I)]
     print("AI候補（見出し・要約に語がある）%d本" % len(ai)); [print("   -", h) for h in ai]
     print("最先端 %d本 %s" % (sum(1 for o in arts if o["tags"][:1] == ["最先端"]), dict(Counter(o["tags"][1] for o in arts if o["tags"][:1] == ["最先端"] and len(o["tags"]) > 1))))
+    ew = [en_check.stats(o) for o in arts if o.get("en")]
+    print("English 版 %d本・合計%d語・意味を付けた語%d個" % (len(ew), sum(x[0] for x in ew), sum(x[1] for x in ew)))
     print("trend %d本 / なぜの箱 %d本 / 体制 %d本" % (sum(1 for o in arts if o["trend"]), sum(1 for o in arts if "**補足**：〈なぜ" in o["body"]), sum(1 for o in arts if o["structure"])))
     for o in arts:
         print("%s %s %s 写真%d %s" % (o["id"], o["_from"], o["category"], len(o["quote_photos"]), o["headline"]))

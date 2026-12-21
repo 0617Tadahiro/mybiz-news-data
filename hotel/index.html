@@ -156,6 +156,7 @@
   .enview .enbody h2{position:relative;font:700 18px/1.5 Georgia,serif;color:#333;padding-left:14px;margin:1.6em 0 .7em}
   .enview .enbody h2::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:#757575}
   .enview .enbody p{font:18px/1.85 Georgia,"Times New Roman",serif;color:#222;margin:0 0 1em}
+  .enview .enbody .note p,.enview .enbody .terms p{font-size:16.5px;line-height:1.8}
   .enview .ew{border-bottom:1.5px solid #c98a1b;color:#8a5a00;cursor:pointer}
   .enview .ew.act{background:#fff3dc}
   .enview .enpop{position:absolute;z-index:5;background:#fff;border:1px solid #ddd;box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:12px;padding:9px 13px;width:250px;font-size:14px;line-height:1.55;color:#333}
@@ -461,7 +462,7 @@ function row(a){
   return `<div class="item ${isRead(a)?'read':''}" onclick="openDetail('${a.id}')">
     <div class="txt">
       <h3 class="ttl">${esc(a.headline)}</h3>
-      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}${(a.en&&a.en.body)?'<span class="enb">EN</span>':''}
+      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}
         <button class="save-mini ${isSaved(a.id)?'on':''}" onclick="event.stopPropagation();toggleSave('${a.id}')">${isSaved(a.id)?'★':'☆'}</button>
       </div>
     </div>
@@ -507,13 +508,21 @@ function photoLink(a){
 function enHTML(a){
   const e=a.en, words=[];
   const inl=t=>esc(t).replace(/\[\[([^|\]]+)\|([^|\]]*)(?:\|([^\]]*))?\]\]/g,(m,w,mean,ipa)=>{words.push([w,mean,ipa||""]);return '<span class="ew" data-m="'+mean+'" data-i="'+(ipa||"")+'">'+w+'</span>';}).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
-  let html="";
+  let html="", inNote=false, inTerms=false;
+  const endNote=()=>{ if(inNote){ html+="</div>"; inNote=false; } }, endTerms=()=>{ if(inTerms){ html+="</div>"; inTerms=false; } };
   for(const ln of String(e.body||"").split(/\r?\n/)){
-    if(/^\s*$/.test(ln)) continue;
-    if(/^\s*##\s+/.test(ln)){ html+="<h2>"+inl(ln.replace(/^\s*##\s+/,""))+"</h2>"; continue; }
+    if(/^\s*\*\*(体制|Structure)\*\*\s*$/.test(ln)) continue;
+    const tm=ln.match(/^\s*\*\*Term\*\*\s*:\s*〈([^〉]+)〉\s*(.*)$/);
+    if(tm){ endNote(); if(!inTerms){ html+='<div class="terms"><span class="tlabel">Term</span>'; inTerms=true; } html+="<p><b>"+inl(tm[1])+"</b>: "+inl(tm[2])+"</p>"; continue; }
+    endTerms();
+    const nm=ln.match(/^\s*\*\*Note\*\*\s*:\s*(?:〈([^〉]+)〉)?\s*(.*)$/);
+    if(nm){ endNote(); html+='<div class="note"><span class="nlabel">Note</span>'+(nm[1]?'<span class="nttl">'+inl(nm[1])+'</span>':'')+(nm[2]?"<p>"+inl(nm[2])+"</p>":""); inNote=true; continue; }
+    if(/^\s*$/.test(ln)){ endNote(); continue; }
+    if(/^\s*##\s+/.test(ln)){ endNote(); html+="<h2>"+inl(ln.replace(/^\s*##\s+/,""))+"</h2>"; continue; }
     html+="<p>"+inl(ln)+"</p>";
   }
-  const n=String(e.body||"").replace(/\[\[([^|\]]+)\|[^\]]*\]\]/g,"$1").replace(/^##.*$/mg,"").split(/\s+/).filter(Boolean).length;
+  endNote(); endTerms();
+  const n=String(e.body||"").replace(/\[\[([^|\]]+)\|[^\]]*\]\]/g,"$1").replace(/^##.*$/mg,"").replace(/\*\*(Term|Note)\*\*:/g,"").split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length;
   const list=words.length?'<div class="enwords"><h4>この記事の単語</h4>'+words.map(w=>'<div><b>'+w[0]+'</b>'+(w[2]?'<i style="font-style:normal;font-size:12px;color:#777">/'+w[2]+'/</i> ':'')+w[1]+'</div>').join("")+'</div>':"";
   return '<h1 class="entitle">'+esc(e.headline||"")+'</h1><div class="enmeta">English'+(e.level?' ・ Level '+esc(String(e.level)):'')+' ・ 約'+n+'語'+(words.length?' ・ 下線の単語はタップで意味':'')+'</div><div class="enbody">'+html+'</div>'+list;
 }
