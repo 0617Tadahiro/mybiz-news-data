@@ -144,6 +144,28 @@
   .struct .sitem b{display:inline-block;min-width:5.2em;color:#555;font-weight:700}
   .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 16px;border-radius:22px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:100}
   .toast.show{opacity:.95}
+
+  /* English 版（記事ごとの日本語⇄English 切り替え。英語は en を持つ記事だけ） */
+  .langsw{display:flex;justify-content:flex-end;margin:14px 0 -4px}
+  .langsw .seg{display:inline-flex;border:1.5px solid var(--navy,#1f3a5f);border-radius:999px;overflow:hidden}
+  .langsw button{border:0;background:#fff;color:var(--navy,#1f3a5f);font:700 13px/1 inherit;font-family:inherit;padding:7px 14px;cursor:pointer}
+  .langsw button.on{background:var(--navy,#1f3a5f);color:#fff}
+  .enview{position:relative}
+  .enview .entitle{font:700 24px/1.4 Georgia,"Times New Roman",serif;color:#222;margin:18px 0 8px}
+  .enview .enmeta{font-size:12.5px;color:#777;margin:0 0 16px}
+  .enview .enbody h2{position:relative;font:700 18px/1.5 Georgia,serif;color:#333;padding-left:14px;margin:1.6em 0 .7em}
+  .enview .enbody h2::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:#757575}
+  .enview .enbody p{font:18px/1.85 Georgia,"Times New Roman",serif;color:#222;margin:0 0 1em}
+  .enview .ew{border-bottom:1.5px solid #c98a1b;color:#8a5a00;cursor:pointer}
+  .enview .ew.act{background:#fff3dc}
+  .enview .enpop{position:absolute;z-index:5;background:#fff;border:1px solid #ddd;box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:12px;padding:9px 13px;width:250px;font-size:14px;line-height:1.55;color:#333}
+  .enview .enpop b{display:block;font:700 16px Georgia,serif;color:#1f3a5f}
+  .enview .enpop i{font-style:normal;font-size:12px;color:#777}
+  .enview .enwords{margin:1.8em 0 0;border-top:1px solid #e5e5e5;padding-top:12px}
+  .enview .enwords h4{margin:0 0 6px;font-size:14px;color:#555}
+  .enview .enwords div{font-size:14.5px;line-height:1.7;padding:3px 0;border-bottom:1px dashed #eee}
+  .enview .enwords b{font-family:Georgia,serif;color:#1f3a5f;margin-right:6px}
+  .enb{display:inline-block;font-size:10.5px;font-weight:700;color:#8a5a00;background:#fff3dc;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -439,7 +461,7 @@ function row(a){
   return `<div class="item ${isRead(a)?'read':''}" onclick="openDetail('${a.id}')">
     <div class="txt">
       <h3 class="ttl">${esc(a.headline)}</h3>
-      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}
+      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}${(a.en&&a.en.body)?'<span class="enb">EN</span>':''}
         <button class="save-mini ${isSaved(a.id)?'on':''}" onclick="event.stopPropagation();toggleSave('${a.id}')">${isSaved(a.id)?'★':'☆'}</button>
       </div>
     </div>
@@ -480,6 +502,39 @@ function photoLink(a){
   return `<a class="plink" href="${esc(l.url)}" target="_blank" rel="noopener">📷 公式サイトで写真を見る<small>${esc(l.site||l.url)}</small></a>`;
 }
 /* ====== 詳細 ====== */
+
+/* English 版：a.en = {headline, body("## 見出し\n段落…"、単語は [[word|意味|発音]]), level} */
+function enHTML(a){
+  const e=a.en, words=[];
+  const inl=t=>esc(t).replace(/\[\[([^|\]]+)\|([^|\]]*)(?:\|([^\]]*))?\]\]/g,(m,w,mean,ipa)=>{words.push([w,mean,ipa||""]);return '<span class="ew" data-m="'+mean+'" data-i="'+(ipa||"")+'">'+w+'</span>';}).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  let html="";
+  for(const ln of String(e.body||"").split(/\r?\n/)){
+    if(/^\s*$/.test(ln)) continue;
+    if(/^\s*##\s+/.test(ln)){ html+="<h2>"+inl(ln.replace(/^\s*##\s+/,""))+"</h2>"; continue; }
+    html+="<p>"+inl(ln)+"</p>";
+  }
+  const n=String(e.body||"").replace(/\[\[([^|\]]+)\|[^\]]*\]\]/g,"$1").replace(/^##.*$/mg,"").split(/\s+/).filter(Boolean).length;
+  const list=words.length?'<div class="enwords"><h4>この記事の単語</h4>'+words.map(w=>'<div><b>'+w[0]+'</b>'+(w[2]?'<i style="font-style:normal;font-size:12px;color:#777">/'+w[2]+'/</i> ':'')+w[1]+'</div>').join("")+'</div>':"";
+  return '<h1 class="entitle">'+esc(e.headline||"")+'</h1><div class="enmeta">English'+(e.level?' ・ Level '+esc(String(e.level)):'')+' ・ 約'+n+'語'+(words.length?' ・ 下線の単語はタップで意味':'')+'</div><div class="enbody">'+html+'</div>'+list;
+}
+function addEnglish(a){
+  if(!a||!a.en||!a.en.body) return;
+  const dc=document.querySelector("#detailBody .dcontent"); if(!dc) return;
+  const act=dc.querySelector(".actions");
+  const ja=document.createElement("div"); ja.className="jaview";
+  [...dc.childNodes].forEach(n=>{ if(n!==act) ja.appendChild(n); });
+  const en=document.createElement("div"); en.className="enview"; en.hidden=true; en.innerHTML=enHTML(a);
+  const sw=document.createElement("div"); sw.className="langsw"; sw.innerHTML='<span class="seg"><button data-l="ja" class="on">日本語</button><button data-l="en">English</button></span>';
+  dc.insertBefore(sw, act); dc.insertBefore(ja, act); dc.insertBefore(en, act);
+  const closePop=()=>{ en.querySelectorAll(".enpop").forEach(x=>x.remove()); en.querySelectorAll(".ew.act").forEach(x=>x.classList.remove("act")); };
+  sw.onclick=ev=>{ const b=ev.target.closest("button"); if(!b) return; const isEn=b.dataset.l==="en";
+    sw.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); ja.hidden=isEn; en.hidden=!isEn; closePop(); document.getElementById("detail").scrollTo(0,0); };
+  en.onclick=ev=>{ const w=ev.target.closest(".ew"); if(!w){ if(!ev.target.closest(".enpop")) closePop(); return; }
+    const was=w.classList.contains("act"); closePop(); if(was) return; w.classList.add("act");
+    const r=w.getBoundingClientRect(), br=en.getBoundingClientRect(), p=document.createElement("div"); p.className="enpop";
+    p.innerHTML="<b>"+w.textContent+"</b>"+(w.dataset.i?"<i>/"+w.dataset.i+"/</i><br>":"")+w.dataset.m; en.appendChild(p);
+    p.style.left=Math.max(0,Math.min(r.left-br.left-10, br.width-p.offsetWidth))+"px"; p.style.top=(r.bottom-br.top+8)+"px"; };
+}
 function openDetail(id){
   const a=ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id); if(!a)return;
   markRead(a);   // 開いた＝既読
@@ -497,7 +552,7 @@ function openDetail(id){
       ${srcs?`<div class="sources"><h4>出典</h4>${srcs}</div>`:""}
       <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'★ 保存済み':'☆ 保存する'}</button></div>
     </div>`;
-  listScrollY = window.scrollY; document.getElementById("detail").classList.add("on"); pushDetailState(); activateEmbeds();
+  listScrollY = window.scrollY; document.getElementById("detail").classList.add("on"); pushDetailState(); addEnglish(a); activateEmbeds();
   document.getElementById("detail").scrollTo(0,0);
   document.getElementById("bnav").classList.add("hide");   // 記事を開いたらナビを隠す
 }

@@ -50,7 +50,12 @@
     "site": ""
    },
    "trend": true,
-   "id": "h001"
+   "id": "h001",
+   "en": {
+    "level": 1,
+    "headline": "New York investor buys a big San Francisco hotel for $235 million",
+    "body": "## What happened\nA New York investment company, Newbond Holdings, is buying a large hotel in San Francisco for about $235 million. It is working with another investment firm, Oaktree. The hotel is the Hyatt Regency San Francisco Downtown SoMa, and it has 686 rooms.\nAfter the deal, Newbond will own about 3,700 hotel rooms in the city. That is about 11% of all the hotel rooms in San Francisco, so Newbond will become the city's biggest hotel [[owner|所有者・オーナー|ˈoʊnər]].\n## Why was the hotel for sale?\nThe last owners borrowed money to buy the hotel, but they could not [[pay back|返済する|ˌpeɪ ˈbæk]] the [[loan|借入金・ローン|loʊn]]. So at the end of 2024, the [[lender|貸し手|ˈlɛndər]], Blackstone, took the hotel. This is called a [[foreclosure|差し押さえ（返済できなくなった物件を貸し手が引き取ること）|fɔːrˈkloʊʒər]]. Lenders usually want their money back quickly, so Blackstone put the hotel up for sale. The price is about 31% lower than in 2018.\n## Why now?\nSan Francisco had a hard time after Covid. Fewer people came for work and big events. But business trips are coming back, and AI companies are growing in the city. Hotel [[revenue|売上・収入|ˈrɛvənuː]] per room in the area rose about 18% from last year. Investors are betting that this [[recovery|回復|rɪˈkʌvəri]] will continue."
+   }
   },
   {
    "headline": "WhatsAppでの他社AI締め出しに待った　イスラエルが差し止め、インドも聴取へ",
