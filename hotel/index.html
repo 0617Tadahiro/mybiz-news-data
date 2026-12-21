@@ -146,7 +146,7 @@
   .toast.show{opacity:.95}
 
   /* English 版（記事ごとの日本語⇄English 切り替え。英語は en を持つ記事だけ） */
-  .langsw{display:flex;justify-content:flex-end;margin:14px 0 -4px}
+  .langsw{display:flex;margin:0 0 0 auto}
   .langsw .seg{display:inline-flex;border:1.5px solid var(--navy,#1f3a5f);border-radius:999px;overflow:hidden}
   .langsw button{border:0;background:#fff;color:var(--navy,#1f3a5f);font:700 13px/1 inherit;font-family:inherit;padding:7px 14px;cursor:pointer}
   .langsw button.on{background:var(--navy,#1f3a5f);color:#fff}
@@ -518,6 +518,7 @@ function enHTML(a){
   return '<h1 class="entitle">'+esc(e.headline||"")+'</h1><div class="enmeta">English'+(e.level?' ・ Level '+esc(String(e.level)):'')+' ・ 約'+n+'語'+(words.length?' ・ 下線の単語はタップで意味':'')+'</div><div class="enbody">'+html+'</div>'+list;
 }
 function addEnglish(a){
+  document.querySelectorAll(".dhead .langsw").forEach(x=>x.remove());
   if(!a||!a.en||!a.en.body) return;
   const dc=document.querySelector("#detailBody .dcontent"); if(!dc) return;
   const act=dc.querySelector(".actions");
@@ -525,7 +526,7 @@ function addEnglish(a){
   [...dc.childNodes].forEach(n=>{ if(n!==act) ja.appendChild(n); });
   const en=document.createElement("div"); en.className="enview"; en.hidden=true; en.innerHTML=enHTML(a);
   const sw=document.createElement("div"); sw.className="langsw"; sw.innerHTML='<span class="seg"><button data-l="ja" class="on">日本語</button><button data-l="en">English</button></span>';
-  dc.insertBefore(sw, act); dc.insertBefore(ja, act); dc.insertBefore(en, act);
+  document.querySelector(".dhead").appendChild(sw); dc.insertBefore(ja, act); dc.insertBefore(en, act);
   const closePop=()=>{ en.querySelectorAll(".enpop").forEach(x=>x.remove()); en.querySelectorAll(".ew.act").forEach(x=>x.classList.remove("act")); };
   sw.onclick=ev=>{ const b=ev.target.closest("button"); if(!b) return; const isEn=b.dataset.l==="en";
     sw.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); ja.hidden=isEn; en.hidden=!isEn; closePop(); document.getElementById("detail").scrollTo(0,0); };
