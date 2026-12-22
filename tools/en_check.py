@@ -13,7 +13,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # レベルごと：1文の平均語数の上限, 1文の最長, 100語あたりの意味を付ける語の数（下限, 上限）
-LEVELS = {1: (15, 26, 1.5, 3.5), 2: (20, 32, 1.0, 2.5), 3: (25, 40, 0.8, 2.0), 4: (30, 50, 0.4, 1.5)}
+LEVELS = {1: (15, 26, 2.5, 6.0), 2: (20, 32, 2.0, 5.0), 3: (25, 40, 1.5, 4.5), 4: (30, 50, 1.0, 3.5)}
 HEADS = {"何が起きたか": "What happened", "背景": "Background", "仕組みと数字": "How it works",
          "日本のホテルへの影響": "What it means for hotels in Japan", "本で読み解く": "What the book says"}
 JA = re.compile(r"\{\{([^}]*)\}\}")
