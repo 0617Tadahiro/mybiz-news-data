@@ -103,6 +103,7 @@ def check_en(a, lv=None):
         if y not in jb:
             p.append("年 %s が日本語の本文に無い（数字を確かめる）" % y)
     p += check_ja(b, jb)
+    p += check_pairs(b)
     return p
 
 
@@ -136,6 +137,43 @@ def check_ja(b, jb):
     if got < len(norm(body)) * 0.95:
         p.append("{{日本語}} が日本語の本文の%d%%しか無い（全部の文を当てる）" % (got * 100 // max(1, len(norm(body)))))
     return p
+
+
+def _nums(t, ja):
+    """文の中の12より大きい数（万・億・割・million などは直して）の集まり。"""
+    t = GLOSS.sub(lambda m: m.group(1), t)
+    out = set()
+    if ja:
+        t = t.replace(",", "").replace("，", "")
+        t = re.sub(r"(\d+)円(\d+)銭", lambda m: "%d.%02d円" % (int(m.group(1)), int(m.group(2))), t)
+        unit = {"兆": 1e12, "億": 1e8, "万": 1e4, "千": 1e3, "割": 10, "": 1}
+        for m in re.finditer(r"(?:\d+(?:\.\d+)?[兆億万千割]?)+", t):
+            ps = re.findall(r"(\d+(?:\.\d+)?)([兆億万千割]?)", m.group())
+            out.add(sum(float(n) * unit[u] for n, u in ps))
+            out.update(float(n) for n, u in ps)
+            if m.group().endswith("千") and t[m.end():m.end() + 1] == "万":
+                out.add(float(ps[-1][0]) * 1e7)
+    else:
+        unit = {"trillion": 1e12, "billion": 1e9, "million": 1e6, "": 1}
+        for n, u in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million)?", t.replace("COVID-19", "")):
+            out.add(float(n.replace(",", "")) * unit[u])
+    return out
+
+
+def check_pairs(b):
+    """英文と {{日本語}} の組がずれていないか、数字で確かめる。続けて2組以上合わなければ、ずれていると見なす。"""
+    bad, prev = [], None
+    near = lambda x, s: any(abs(x - y) <= max(abs(x), 1) * 1e-3 for y in s)
+    pos = 0
+    for i, m in enumerate(JA.finditer(b)):
+        e, j = _nums(b[pos:m.start()], False), _nums(m.group(1), True)
+        pos = m.end()
+        be, bj = [x for x in e if x > 12], [x for x in j if x > 12]
+        if (be and not any(near(x, j) for x in be)) or (bj and not be and not any(near(x, e) for x in bj)):
+            if prev == i - 1:
+                bad.append(m.group(1)[:20])
+            prev = i
+    return ["英文と {{日本語}} の数字が続けて合わない。組が1つずつずれていないか確かめる: " + " / ".join(bad[:3])] if bad else []
 
 
 def stats(a):
