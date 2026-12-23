@@ -188,7 +188,6 @@
 <div class="bnav" id="bnav">
   <button id="navTop" class="on" onclick="setMode('feed')"><span class="ic">🏠</span>トップ</button>
   <button id="navSaved" onclick="setMode('saved')"><span class="ic">★</span>保存</button>
-  <button onclick="load(true)"><span class="ic">⟳</span>更新</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -278,7 +277,7 @@ async function load(showToast){
   }catch(e){
     const c=localStorage.getItem("hotel_cache");
     if(c){ const j=JSON.parse(c); LATEST=j; curDate=""; applyDoc(j); toast("オフライン：保存済みを表示"); }
-    else { document.getElementById("list").innerHTML='<div class="empty">記事を読み込めませんでした。<br>通信環境を確認して「更新」を押してください。</div>'; }
+    else { document.getElementById("list").innerHTML='<div class="empty">記事を読み込めませんでした。<br>通信環境を確認して、アプリを開き直してください。</div>'; }
   }
 }
 const CAT_ORDER = ["AI・テック","予約・流通","収益・価格","人材・運営","ゲスト・旅行者","ブランド・経営","不動産・投資","規制・サステナ"];
@@ -643,6 +642,12 @@ window.addEventListener("scroll", ()=>{
   lastY = y;
 }, {passive:true});
 
+/* 更新ボタンの代わり：しばらくしてアプリに戻ったとき、最新号の一覧を見ていれば読み直す */
+let lastLoad = Date.now();
+document.addEventListener("visibilitychange", ()=>{
+  if(document.hidden || Date.now()-lastLoad < 5*60*1000 || curDate || document.getElementById("detail").classList.contains("on")) return;
+  lastLoad = Date.now(); load(false);
+});
 load(false);
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
 </script>
