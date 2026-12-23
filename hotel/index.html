@@ -186,8 +186,8 @@
 </div>
 
 <div class="bnav" id="bnav">
-  <button id="navTop" class="on" onclick="setMode('feed')"><span class="ic">🏠</span>トップ</button>
-  <button id="navSaved" onclick="setMode('saved')"><span class="ic">★</span>保存</button>
+  <button id="navTop" class="on" onclick="setMode('feed')">トップ</button>
+  <button id="navSaved" onclick="setMode('saved')">保存</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -322,8 +322,7 @@ function markRead(a){
 function regionBadge(a){
   const r=(a.region||"").trim();
   if(!r) return "";
-  const icon = r==="国内" ? "🇯🇵" : "🌏";
-  return `<span class="rg">${icon}${esc(r)}${a.country&&r!=="国内"?"・"+esc(a.country):""}</span>`;
+  return `<span class="rg">${esc(r)}${a.country&&r!=="国内"?"・"+esc(a.country):""}</span>`;
 }
 /* ====== 公式メディア（YouTube・Instagram・X の公式埋め込み）。無料素材写真は使わない ====== */
 function ytId(a){ const m=a.media||{}; return (m.type==="youtube" && /^[A-Za-z0-9_-]{11}$/.test(m.id||"")) ? m.id : ""; }
@@ -333,11 +332,11 @@ function mediaThumb(a){
   if(hq) return `<div class="thumbwrap"><img class="thumb" src="${esc(hq.img)}" loading="lazy" alt="" onerror="this.closest('.thumbwrap').remove()"></div>`;
   const id=ytId(a);
   if(!id) return "";
-  return `<div class="thumbwrap" style="background:${gradient(a.headline)}"><img class="thumb" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" loading="lazy" alt="" onerror="this.style.display='none'"><span class="playbadge">▶ 動画</span></div>`;
+  return `<div class="thumbwrap" style="background:${gradient(a.headline)}"><img class="thumb" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" loading="lazy" alt="" onerror="this.style.display='none'"><span class="playbadge">動画</span></div>`;
 }
 function mediaBlock(a){
   const m=a.media||{}; const id=ytId(a);
-  if(id) return `<div class="ytwrap" style="background:${gradient(a.headline)}" onclick="playYT(this,'${id}')"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.display='none'"><span class="ytplay">▶</span></div>`;
+  if(id) return `<div class="ytwrap" style="background:${gradient(a.headline)}" onclick="playYT(this,'${id}')"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.display='none'"><span class="ytplay">▶︎</span></div>`;
   if(m.type==="instagram" && /^https:\/\/www\.instagram\.com\/(p|reel)\/[A-Za-z0-9_-]+\/?$/.test(m.url||""))
     return `<div class="embedwrap"><blockquote class="instagram-media" data-instgrm-permalink="${esc(m.url)}" data-instgrm-version="14" style="margin:0 auto;max-width:540px;width:100%;min-width:260px"><a href="${esc(m.url)}" target="_blank" rel="noopener">Instagramで見る</a></blockquote></div>`;
   if(m.type==="x" && /^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+\/?$/.test(m.url||""))
@@ -460,11 +459,10 @@ window.setDate=setDate;
 
 function row(a){
   const thumb = mediaThumb(a);
-  const tag = (a.tags&&a.tags[0])?`<span class="tag">#${esc(a.tags[0])}</span>`:"";
   return `<div class="item ${isRead(a)?'read':''}" onclick="openDetail('${a.id}')">
     <div class="txt">
       <h3 class="ttl">${esc(a.headline)}</h3>
-      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>${tag}
+      <div class="sub">${regionBadge(a)}<span>${ago(a.datetime)||fmtd(a.datetime)}</span>
         <button class="save-mini ${isSaved(a.id)?'on':''}" onclick="event.stopPropagation();toggleSave('${a.id}')">${isSaved(a.id)?'★':'☆'}</button>
       </div>
     </div>
@@ -502,7 +500,7 @@ function placeStruct(html,a){
 function photoLink(a){
   const l=a.photo_link||{};
   if(!/^https:\/\//.test(l.url||"")) return "";
-  return `<a class="plink" href="${esc(l.url)}" target="_blank" rel="noopener">📷 公式サイトで写真を見る<small>${esc(l.site||l.url)}</small></a>`;
+  return `<a class="plink" href="${esc(l.url)}" target="_blank" rel="noopener">公式サイトで写真を見る<small>${esc(l.site||l.url)}</small></a>`;
 }
 /* ====== 詳細 ====== */
 
@@ -586,7 +584,7 @@ function openDetail(id){
       ${img}${credit}${photoLink(a)}
       <div class="body">${placeStruct(embedAfterFirst(withFigures(withQuotes(md(a.body, a), a), a), a), a)}</div>
       ${srcs?`<div class="sources"><h4>出典</h4>${srcs}</div>`:""}
-      <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'★ 保存済み':'☆ 保存する'}</button></div>
+      <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'保存済み':'保存する'}</button></div>
     </div>`;
   listScrollY = window.scrollY; document.getElementById("detail").classList.add("on"); pushDetailState(); addEnglish(a); activateEmbeds();
   document.getElementById("detail").scrollTo(0,0);
@@ -612,13 +610,13 @@ function toggleSave(id,inDetail){
   if(isSaved(id)){ saved=saved.filter(x=>x.id!==id); toast("保存を解除しました"); }
   else { saved.unshift(a); toast("保存しました"); }
   persist(); render();
-  if(inDetail){ const b=document.getElementById("saveBtn"); if(b){ b.className="btn btn-save "+(isSaved(id)?"on":""); b.textContent=isSaved(id)?"★ 保存済み":"☆ 保存する"; } }
+  if(inDetail){ const b=document.getElementById("saveBtn"); if(b){ b.className="btn btn-save "+(isSaved(id)?"on":""); b.textContent=isSaved(id)?"保存済み":"保存する"; } }
 }
 
 async function ask(q,id){
   q=(q||"").trim(); if(!q)return;
   const ans=document.getElementById("aiAns");
-  if(!AI_ENDPOINT){ ans.textContent="⚠️ AI機能はまだ設定されていません。"; return; }
+  if(!AI_ENDPOINT){ ans.textContent="AI機能はまだ設定されていません。"; return; }
   const a=ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id)||{};
   ans.innerHTML='<span class="thinking">AIが考えています…</span>';
   try{
