@@ -136,7 +136,7 @@ def main(argv):
     print("AI候補（見出し・要約に語がある）%d本" % len(ai)); [print("   -", h) for h in ai]
     print("最先端 %d本 %s" % (sum(1 for o in arts if o["tags"][:1] == ["最先端"]), dict(Counter(o["tags"][1] for o in arts if o["tags"][:1] == ["最先端"] and len(o["tags"]) > 1))))
     ew = [en_check.stats(o) for o in arts if o.get("en")]
-    print("English 版 %d本・合計%d語・意味を付けた語%d個" % (len(ew), sum(x[0] for x in ew), sum(x[1] for x in ew)))
+    print("English 版 %d本・合計%d語" % (len(ew), sum(x[0] for x in ew)))
     print("trend %d本 / なぜの箱 %d本 / 体制 %d本" % (sum(1 for o in arts if o["trend"]), sum(1 for o in arts if "**補足**：〈なぜ" in o["body"]), sum(1 for o in arts if o["structure"])))
     for o in arts:
         print("%s %s %s 写真%d %s" % (o["id"], o["_from"], o["category"], len(o["quote_photos"]), o["headline"]))

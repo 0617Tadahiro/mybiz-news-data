@@ -15,9 +15,10 @@ self.addEventListener("fetch", e => {
                     && !url.pathname.endsWith("index.json");
 
   // 過去の記事＝一度取ったらキャッシュから出す（中身は変わらない）
-  if (isArchive) {
+  const isDict = url.pathname.includes("/dict/");   // 英語版の単語タップの辞書（直したら index.html の ?v= を上げる）
+  if (isArchive || isDict) {
     e.respondWith(caches.match(req).then(m => m || fetch(req).then(r => {
-      const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r;
+      if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); } return r;
     })));
     return;
   }

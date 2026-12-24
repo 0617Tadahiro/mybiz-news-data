@@ -6,14 +6,15 @@
   ほかのスクリプトからは check_en(記事, レベル) を呼ぶ（問題のリストを返す）。
 レベルは hotel/en_style.md か news/en_style.md の「現在のレベル: N」を読む。
 決まりは en_style.md。全記事に en を付け、日本語の本文の見出し・用語・補足の箱を同じ数だけ英語にする。
-英文のまとまりごとに、もとの日本語の文をそのまま {{ }} で後ろに付ける（アプリで英文をタップすると出る）。
+英文のまとまりごとに、もとの日本語の文をそのまま {{ }} で後ろに付ける（訳の抜け・ずれの確かめに使う。画面には出さない）。
+単語の意味 [[語|意味|発音]] は付けない（2026-12-24から。アプリが辞書を引いて出す）。
 問題があれば PROB 行を出して終了コード1。
 """
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# レベルごと：1文の平均語数の上限, 1文の最長, 100語あたりの意味を付ける語の数（下限, 上限）
-LEVELS = {1: (15, 26, 2.0, 5.0), 2: (20, 32, 1.0, 2.5), 3: (25, 40, 0.8, 2.0), 4: (30, 50, 0.4, 1.5)}
+# レベルごと：1文の平均語数の上限, 1文の最長
+LEVELS = {1: (15, 26), 2: (20, 32), 3: (25, 40), 4: (30, 50)}
 HEADS = {"何が起きたか": "What happened", "背景": "Background", "仕組みと数字": "How it works",
          "日本のホテルへの影響": "What it means for hotels in Japan", "本で読み解く": "What the book says"}
 JA = re.compile(r"\{\{([^}]*)\}\}")
@@ -73,21 +74,13 @@ def check_en(a, lv=None):
         if re.search(r"[ぁ-んァ-ヶ一-龠]", JA.sub("", GLOSS.sub("", l)).replace("〈", "").replace("〉", "")):
             p.append("英文に日本語が混じっている: " + l[:40])
     gl = GLOSS.findall(b)
-    seen = set()
-    for w, mean, ipa in gl:
-        if not mean.strip() or not ipa.strip():
-            p.append("[[%s]] に意味か発音記号が無い" % w)
-        if "/" in ipa:
-            p.append("[[%s]] の発音記号に / を付けない" % w)
-        k = w.lower()
-        if k in seen:
-            p.append("[[%s]] を2回囲んでいる（最初の1回だけ）" % w)
-        seen.add(k)
+    if gl:
+        p.append("単語の意味 [[ ]] が%d個ある。付けない（語だけを残して書く）: %s" % (len(gl), "、".join(g[0] for g in gl[:4])))
     body = "\n".join(l for l in b.split("\n") if not l.startswith("## "))
     n = len(words(plain(body)))
     if n < 120:
         p.append("英語が %d語しかない（本文全体を英語にする）" % n)
-    avg_max, long_max, glo, ghi = LEVELS.get(lv, LEVELS[1])
+    avg_max, long_max = LEVELS.get(lv, LEVELS[1])
     ss = [len(words(s)) for para in plain(body).split("\n") for s in sentences(para)]
     if ss:
         avg = sum(ss) / len(ss)
@@ -96,9 +89,6 @@ def check_en(a, lv=None):
         longs = [x for x in ss if x > long_max]
         if longs:
             p.append("長すぎる文が%d個（%s語。レベル%dは%d語まで）" % (len(longs), ",".join(map(str, longs[:4])), lv, long_max))
-    per = len(gl) * 100 / max(n, 1)
-    if per < glo * 0.7 or per > ghi * 1.4:
-        p.append("意味を付けた語 %d個＝100語あたり%.1f（レベル%dは%.1f〜%.1f）" % (len(gl), per, lv, glo, ghi))
     for y in set(re.findall(r"\b(19\d\d|20\d\d)\b", plain(b))):
         if y not in jb:
             p.append("年 %s が日本語の本文に無い（数字を確かめる）" % y)
@@ -180,7 +170,7 @@ def stats(a):
     e = a.get("en") or {}
     b = e.get("body", "")
     body = "\n".join(l for l in b.split("\n") if not l.startswith("## "))
-    return len(words(plain(body))), len(GLOSS.findall(b))
+    return (len(words(plain(body))),)
 
 
 def main():
@@ -189,8 +179,8 @@ def main():
     lv, bad = level(), 0
     for i, a in enumerate(arts, 1):
         ps = check_en(a, lv)
-        n, g = stats(a)
-        print("%-5s %4d語 単語%2d  %s" % (a.get("id") or i, n, g, (a.get("en") or {}).get("headline", "")[:50]))
+        n, = stats(a)
+        print("%-5s %4d語  %s" % (a.get("id") or i, n, (a.get("en") or {}).get("headline", "")[:50]))
         for x in ps:
             print("PROB %s %s: %s" % (a.get("id") or i, a.get("headline", "")[:20], x)); bad = 1
     print("レベル%d・%d本・%s" % (lv, len(arts), "PROB あり" if bad else "PROB なし"))
