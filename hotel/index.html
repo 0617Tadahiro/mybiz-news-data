@@ -157,6 +157,9 @@
   .enview .enbody h2::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:#757575}
   .enview .enbody p{font:18px/1.85 Georgia,"Times New Roman",serif;color:#222;margin:0 0 1em}
   .enview .enbody .note p,.enview .enbody .terms p{font-size:16.5px;line-height:1.8}
+  .enview .eg.on{background:#fff6e3;border-radius:3px}
+  .enview .ej{display:block;font:14px/1.7 "Hiragino Sans","Noto Sans JP",sans-serif;color:#5b6470;margin:4px 0 8px;padding-left:10px;border-left:3px solid #e0c48a;cursor:pointer}
+  @media (pointer:coarse){ .enview .enbody{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} }
   .enview .w{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .enview .w.act{background:#ffe9b8;box-shadow:0 0 0 2px #ffe9b8}
   #wpop{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(560px,calc(100% - 20px));max-height:46vh;overflow-y:auto;box-sizing:border-box;background:#fff;border:1px solid #ddd;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:13px 18px 14px;font-size:15px;line-height:1.65;color:#222}
@@ -508,8 +511,9 @@ function photoLink(a){
 function enHTML(a){
   const e=a.en;
   const inl=t=>esc(t).replace(/\[\[([^|\]]+)\|([^|\]]*)(?:\|([^\]]*))?\]\]/g,(m,w,mean,ipa)=>{return '<span class="ew" data-m="'+mean+'" data-i="'+(ipa||"")+'">'+w+'</span>';}).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
-  /* もとの日本語の文 {{ }} は画面には出さない（2026-12-24から） */
-  const sent=t=>inl(String(t).replace(/\{\{[^}]*\}\}/g,""));
+  const J=[]; a._enja=J;
+  /* 英文のまとまりの後ろの {{日本語}}：長押し（パソコンは右クリック）で、その文の下に出る */
+  const sent=t=>{ let out="", last=0; const s=String(t); s.replace(/\{\{([^}]*)\}\}/g,(m,j,off)=>{ out+='<span class="eg" data-k="'+J.length+'">'+inl(s.slice(last,off))+'</span>'; J.push(j); last=off+m.length; return m; }); return out+inl(s.slice(last)); };
   let html="", inNote=false, inTerms=false;
   const endNote=()=>{ if(inNote){ html+="</div>"; inNote=false; } }, endTerms=()=>{ if(inTerms){ html+="</div>"; inTerms=false; } };
   for(const ln of String(e.body||"").split(/\r?\n/)){
@@ -525,7 +529,7 @@ function enHTML(a){
   }
   endNote(); endTerms();
   const n=String(e.body||"").replace(/\{\{[^}]*\}\}/g,"").replace(/\[\[([^|\]]+)\|[^\]]*\]\]/g,"$1").replace(/^##.*$/mg,"").replace(/\*\*(Term|Note)\*\*:/g,"").split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length;
-  return '<h1 class="entitle">'+esc(e.headline||"")+'</h1><div class="enmeta">English'+(e.level?' ・ Level '+esc(String(e.level)):'')+' ・ 約'+n+'語'+' ・ 単語をタップで意味</div><div class="enbody">'+html+'</div>';
+  return '<h1 class="entitle">'+esc(e.headline||"")+'</h1><div class="enmeta">English'+(e.level?' ・ Level '+esc(String(e.level)):'')+' ・ 約'+n+'語'+(matchMedia('(pointer:coarse)').matches?' ・ 単語をタップで意味'+(J.length?' ・ 文を長押しで訳':''):' ・ 単語をクリックで意味'+(J.length?' ・ 文を右クリックで訳':''))+'</div><div class="enbody">'+html+'</div>';
 }
 function addEnglish(a){
   document.querySelectorAll(".dhead .langsw").forEach(x=>x.remove());
@@ -558,7 +562,20 @@ function addEnglish(a){
       const [a1,b1]=seg(m1,i),[a2,b2]=seg(m2,i); target=a2+Math.max(0,Math.min(1,(ref-a1)/Math.max(1,b1-a1)))*(b2-a2); }
     else target=m2.start+Math.max(0,Math.min(1,(ref-m1.start)/Math.max(1,m1.end-m1.start)))*(m2.end-m2.start);
     det.scrollTop=ref-off<=5?0:Math.max(0,target-off); };
-  en.onclick=ev=>{ const w=ev.target.closest(".w"); if(w) wpOpen(w); };
+  /* 文の訳：スマホは長押し、パソコンは右クリック。もう一度同じ操作か、出ている訳を押すと消える */
+  const showJa=el=>{ const g=el&&el.closest&&el.closest(".eg"); if(!g) return false; wpClose(); const nx=g.nextElementSibling;
+    if(nx&&nx.classList.contains("ej")){ nx.remove(); g.classList.remove("on"); return true; }
+    const j=document.createElement("span"); j.className="ej"; j.textContent=(a._enja||[])[+g.dataset.k]||""; g.after(j); g.classList.add("on"); return true; };
+  let lpT=0, lpX=0, lpY=0, lpDone=false, touchAt=0; const lpStop=()=>{ clearTimeout(lpT); lpT=0; };
+  en.addEventListener("touchstart",ev=>{ touchAt=Date.now(); lpDone=false; lpStop(); if(ev.touches.length!==1) return; const el=ev.target; lpX=ev.touches[0].clientX; lpY=ev.touches[0].clientY;
+    lpT=setTimeout(()=>{ lpT=0; lpDone=showJa(el); },420); },{passive:true});
+  en.addEventListener("touchmove",ev=>{ const c=ev.touches[0]; if(lpT&&(Math.abs(c.clientX-lpX)>10||Math.abs(c.clientY-lpY)>10)) lpStop(); },{passive:true});
+  en.addEventListener("touchend",ev=>{ touchAt=Date.now(); lpStop(); if(lpDone&&ev.cancelable) ev.preventDefault(); });
+  en.addEventListener("touchcancel",lpStop);
+  det.addEventListener("scroll",lpStop,{passive:true});
+  en.addEventListener("contextmenu",ev=>{ if(lpT||lpDone||Date.now()-touchAt<1500){ ev.preventDefault(); return; } if(showJa(ev.target)) ev.preventDefault(); });
+  en.onclick=ev=>{ if(lpDone){ lpDone=false; return; } const j=ev.target.closest(".ej"); if(j){ if(j.previousElementSibling) j.previousElementSibling.classList.remove("on"); j.remove(); return; }
+    const w=ev.target.closest(".w"); if(w) wpOpen(w); };
 }
 /* 英語版の単語タップ：辞書（./dict/。tools/dict_build.py で作る）を引いて、画面の端に小窓で意味を出す。
    先に出すのは ①記事に付いている意味（[[語|意味]]。2026-12-24までの号）②熟語 ③手書きの「ニュースでの意味」、その下に辞書の意味 */
