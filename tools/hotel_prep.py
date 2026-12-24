@@ -30,7 +30,7 @@ FEEDS = [("Hotel Business", "https://hotelbusiness.com/feed/", "full"),
 
 def issues():
     seen = {}
-    files = [os.path.join(ROOT, "hotel/articles.json")] + sorted(glob.glob(os.path.join(ROOT, "hotel/archive/20*.json")))[-7:]   # 過去の号は全部残っているが、担当が読む量を増やさないため新しい7版だけ
+    files = [os.path.join(ROOT, "hotel/articles.json")] + sorted(glob.glob(os.path.join(ROOT, "hotel/archive/20*.json")))
     for f in files:
         try:
             d = json.load(open(f, encoding="utf-8"))

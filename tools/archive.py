@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""記事データの過去版を archive/ に残す（消さずに全部残す。2026-12-24から）。
+"""記事データの過去版を archive/ に残す（1週間分）。
 
 使い方（新しい articles.json を置いたあと、git add の前に実行する）:
     python3 tools/archive.py articles.json
@@ -7,11 +7,11 @@
     python3 tools/archive.py design/articles.json
 
 直前の版（HEAD の内容）を archive/<その日の日付>.json として保存し、
-archive/index.json を作り直す。KEEP に数を入れると、その数の号だけ残して古いものを消す。
+archive/index.json を作り直して、古いものを KEEP 日分だけ残して削除する。
 """
 import json, os, subprocess, sys
 
-KEEP = None   # None = 消さない
+KEEP = 7
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def main(path):
@@ -35,7 +35,7 @@ def main(path):
 
     days = sorted((f[:-5] for f in os.listdir(adir)
                    if f.endswith(".json") and f != "index.json"), reverse=True)
-    for old in (days[KEEP:] if KEEP else []):
+    for old in days[KEEP:]:
         os.remove(os.path.join(adir, old + ".json"))
         print(f"removed {old}")
     days = days[:KEEP]
@@ -47,7 +47,7 @@ def main(path):
     with open(os.path.join(adir, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"app": new.get("app", ""), "today": today, "dates": idx},
                   f, ensure_ascii=False, indent=1)
-    print(f"{path}: 過去{len(idx)}版 {idx[-1]['date'] if idx else ''}〜{idx[0]['date'] if idx else ''}")
+    print(f"{path}: 過去{len(idx)}版 {[i['date'] for i in idx]}")
 
 if __name__ == "__main__":
     main(sys.argv[1])

@@ -127,9 +127,7 @@
   .datetabs{max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:2px 12px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .datetabs::-webkit-scrollbar{display:none}
   .datetabs button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:#6b7480;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:14px;cursor:pointer}
-  .datetabs button.on,.datetabs .older.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .datetabs .older{position:sticky;right:0;flex:none;margin-left:auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#6b7480;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:14px;cursor:pointer;box-shadow:0 0 0 4px #fff,20px 0 0 4px #fff,-10px 0 8px #fff;display:flex;align-items:center}
-  .datetabs .older select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+  .datetabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
   .note{background:#FBF7EC;border-top:2px solid #C9A85C;padding:12px 16px 4px;margin:1.2em 0 1.6em}
   .note .nlabel{display:block;font-size:12.5px;font-weight:700;color:#9A7A2E;letter-spacing:.08em;margin-bottom:4px}
   .note .nlogo{display:block;height:24px;width:auto;max-width:60%;margin:2px 0 6px;object-fit:contain}
@@ -318,7 +316,7 @@ function markRead(a){
   const key = a.headline||a.id;
   if(!readList.includes(key)){
     readList.push(key);
-    if(readList.length>5000) readList = readList.slice(-5000);   // 増えすぎ防止
+    if(readList.length>500) readList = readList.slice(-500);   // 増えすぎ防止
     try{ localStorage.setItem(READ_KEY, JSON.stringify(readList)); }catch(e){}
   }
 }
@@ -422,7 +420,7 @@ function embedAfterFirst(html, a){
   return parts.join("<h2>");
 }
 
-/* ====== 過去の記事（消さずに全部残す）：日付で切り替える。新しい7号はボタン、それより前は「もっと前」から月ごとに選ぶ ====== */
+/* ====== 過去の記事（1週間分）：日付で切り替える ====== */
 let EDITIONS = [], curDate = "", LATEST = null;
 const ARCHCACHE = {};
 function fmtDay(s){ const m=String(s).match(/^\d{4}-(\d{2})-(\d{2})(?:-(.+))?$/); if(!m) return s; const sfx={am:"朝",pm:"夕"}[m[3]]||(m[3]||""); return (+m[1])+"/"+(+m[2])+sfx; }
@@ -436,13 +434,9 @@ function buildDateTabs(){
   const el=document.getElementById("datetabs"); if(!el) return;
   if(!EDITIONS.length){ el.style.display="none"; return; }
   el.style.display = mode==="feed" ? "flex" : "none";
-  const chips=[{d:"",l:"今日"}].concat(EDITIONS.slice(0,7).map(e=>({d:e.date,l:fmtDay(e.date)}))), older=EDITIONS.slice(7), months={};
-  older.forEach(e=>{ const k=e.date.slice(0,4)+"年"+(+e.date.slice(5,7))+"月"; (months[k]=months[k]||[]).push(e); });
-  const old=older.some(e=>e.date===curDate);
+  const chips=[{d:"",l:"今日"}].concat(EDITIONS.map(e=>({d:e.date,l:fmtDay(e.date)})));
   el.innerHTML = chips.map(c=>
-    `<button class="${c.d===curDate?'on':''}" onclick="setDate('${c.d}')">${c.l}</button>`).join("")
-    + (older.length?`<label class="older ${old?'on':''}"><span>${old?fmtDay(curDate):"もっと前"}</span><select aria-label="もっと前の号を選ぶ" onchange="if(this.value)setDate(this.value)"><option value="">日付を選ぶ</option>${
-      Object.keys(months).map(k=>`<optgroup label="${k}">${months[k].map(e=>`<option value="${e.date}" ${e.date===curDate?"selected":""}>${fmtDay(e.date)}（${e.count}本）</option>`).join("")}</optgroup>`).join("")}</select></label>`:"");
+    `<button class="${c.d===curDate?'on':''}" onclick="setDate('${c.d}')">${c.l}</button>`).join("");
 }
 async function loadEditions(){
   try{
