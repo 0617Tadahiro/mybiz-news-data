@@ -562,33 +562,42 @@ function addEnglish(a){
       const [a1,b1]=seg(m1,i),[a2,b2]=seg(m2,i); target=a2+Math.max(0,Math.min(1,(ref-a1)/Math.max(1,b1-a1)))*(b2-a2); }
     else target=m2.start+Math.max(0,Math.min(1,(ref-m1.start)/Math.max(1,m1.end-m1.start)))*(m2.end-m2.start);
     det.scrollTop=ref-off<=5?0:Math.max(0,target-off); };
-  /* 文の訳：スマホは長押し、パソコンは右クリック。もう一度同じ操作か、出ている訳を押すと消える */
-  const showJa=el=>{ const g=el&&el.closest&&el.closest(".eg"); if(!g) return false; wpClose(); const nx=g.nextElementSibling;
-    if(nx&&nx.classList.contains("ej")){ nx.remove(); g.classList.remove("on"); return true; }
+  /* 文の訳：スマホは長押し、パソコンは右クリック。出ている訳は、画面のどこを押しても消える */
+  const showJa=el=>{ const g=el&&el.closest&&el.closest(".eg"); if(!g) return false; const was=g.classList.contains("on"); wpClose(); jaClose(); if(was) return true;
     const j=document.createElement("span"); j.className="ej"; j.textContent=(a._enja||[])[+g.dataset.k]||""; g.after(j); g.classList.add("on"); return true; };
   let lpT=0, lpX=0, lpY=0, lpDone=false, touchAt=0; const lpStop=()=>{ clearTimeout(lpT); lpT=0; };
-  en.addEventListener("touchstart",ev=>{ touchAt=Date.now(); lpDone=false; lpStop(); if(ev.touches.length!==1) return; const el=ev.target; lpX=ev.touches[0].clientX; lpY=ev.touches[0].clientY;
-    lpT=setTimeout(()=>{ lpT=0; lpDone=showJa(el); },420); },{passive:true});
+  en.addEventListener("touchstart",ev=>{ touchAt=Date.now(); lpDone=WP.skip=false; lpStop(); if(ev.touches.length!==1) return; const el=ev.target; lpX=ev.touches[0].clientX; lpY=ev.touches[0].clientY;
+    lpT=setTimeout(()=>{ lpT=0; lpDone=WP.skip=showJa(el); },420); },{passive:true});
   en.addEventListener("touchmove",ev=>{ const c=ev.touches[0]; if(lpT&&(Math.abs(c.clientX-lpX)>10||Math.abs(c.clientY-lpY)>10)) lpStop(); },{passive:true});
   en.addEventListener("touchend",ev=>{ touchAt=Date.now(); lpStop(); if(lpDone&&ev.cancelable) ev.preventDefault(); });
   en.addEventListener("touchcancel",lpStop);
   det.addEventListener("scroll",lpStop,{passive:true});
   en.addEventListener("contextmenu",ev=>{ if(lpT||lpDone||Date.now()-touchAt<1500){ ev.preventDefault(); return; } if(showJa(ev.target)) ev.preventDefault(); });
-  en.onclick=ev=>{ if(lpDone){ lpDone=false; return; } const j=ev.target.closest(".ej"); if(j){ if(j.previousElementSibling) j.previousElementSibling.classList.remove("on"); j.remove(); return; }
-    const w=ev.target.closest(".w"); if(w) wpOpen(w); };
+  en.onclick=ev=>{ const w=ev.target.closest(".w"); if(w) wpOpen(w); };
 }
 /* 英語版の単語タップ：辞書（./dict/。tools/dict_build.py で作る）を引いて、画面の端に小窓で意味を出す。
    先に出すのは ①記事に付いている意味（[[語|意味]]。2026-12-24までの号）②熟語 ③手書きの「ニュースでの意味」、その下に辞書の意味 */
 const WP={files:{}, phr:null, seq:0};
-const wpGet=n=>WP.files[n]||(WP.files[n]=fetch("./dict/"+n+".json?v=1").then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete WP.files[n]; throw e; }));
+const wpGet=n=>WP.files[n]||(WP.files[n]=fetch("./dict/"+n+".json?v=2").then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete WP.files[n]; throw e; }));
 const wpLook=w=>{ const c=w[0]; return /[a-z]/.test(c)?wpGet(c).then(d=>Object.prototype.hasOwnProperty.call(d,w)?d[w]:null):Promise.resolve(null); };
-/* 小窓が出ているときは、どこを押しても（別の単語や小窓の上でも）消えるだけ。上の帯のボタンは、消したうえでそのまま働く */
-document.getElementById("detail").addEventListener("click",ev=>{ if(!document.getElementById("wpop")) return; wpClose();
-  if(!ev.target.closest(".dhead")){ ev.stopPropagation(); ev.preventDefault(); } },true);
+/* 単語の小窓か文の訳が出ているときは、どこを押しても（別の単語の上でも）消えるだけ。ボタンとリンクは、消したうえでそのまま働く */
+document.getElementById("detail").addEventListener("click",ev=>{
+  const stop=()=>{ if(!ev.target.closest("button,a")){ ev.stopPropagation(); ev.preventDefault(); } };
+  if(WP.skip){ WP.skip=false; stop(); return; }   /* 長押しの指を離したときのクリック */
+  if(!document.getElementById("wpop")&&!document.querySelector(".enview .ej")) return;
+  wpClose(); jaClose(); stop(); },true);
+document.getElementById("detail").addEventListener("touchstart",()=>{ WP.skip=false; },{capture:true,passive:true});
+function jaClose(){   /* 画面より上にある訳を消しても、読んでいる場所がずれないようにする */
+  const js=[...document.querySelectorAll(".enview .ej")]; if(!js.length) return;
+  const det=document.getElementById("detail"), top=(document.querySelector(".dhead")||{offsetHeight:0}).offsetHeight, up=js.filter(x=>x.offsetParent&&x.getBoundingClientRect().bottom<=top), next=up.length?up[up.length-1].closest("p"):null;
+  const ref=next&&(next.nextElementSibling||next.parentNode.nextElementSibling), y=ref&&ref.getBoundingClientRect().top; det.style.overflowAnchor="none";
+  js.forEach(x=>x.remove()); document.querySelectorAll(".enview .eg.on").forEach(x=>x.classList.remove("on"));
+  if(ref) det.scrollTop+=ref.getBoundingClientRect().top-y;
+  requestAnimationFrame(()=>{ det.style.overflowAnchor=""; }); }
 function wpWrap(en){
   if(en.dataset.w) return; en.dataset.w="1";
   const roots=[en.querySelector(".entitle"),en.querySelector(".enbody")].filter(Boolean), re=/[A-Za-z][A-Za-z\u00C0-\u024F]*(?:['’\-][A-Za-z\u00C0-\u024F]+)*/g;
-  roots.forEach(root=>{ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), ns=[]; while(tw.nextNode()) if(!tw.currentNode.parentNode.closest(".tlabel,.nlabel")) ns.push(tw.currentNode);
+  roots.forEach(root=>{ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), ns=[]; while(tw.nextNode()) if(!tw.currentNode.parentNode.closest(".tlabel,.nlabel,svg")) ns.push(tw.currentNode);
     ns.forEach(n=>{ const s=n.nodeValue, f=document.createDocumentFragment(); let last=0, m; re.lastIndex=0;
       while((m=re.exec(s))){ f.append(s.slice(last,m.index)); const x=document.createElement("span"); x.className="w"; x.textContent=m[0]; f.append(x); last=m.index+m[0].length; }
       if(last){ f.append(s.slice(last)); n.replaceWith(f); } }); });
