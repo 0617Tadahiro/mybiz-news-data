@@ -558,13 +558,16 @@ function addEnglish(a){
       const [a1,b1]=seg(m1,i),[a2,b2]=seg(m2,i); target=a2+Math.max(0,Math.min(1,(ref-a1)/Math.max(1,b1-a1)))*(b2-a2); }
     else target=m2.start+Math.max(0,Math.min(1,(ref-m1.start)/Math.max(1,m1.end-m1.start)))*(m2.end-m2.start);
     det.scrollTop=ref-off<=5?0:Math.max(0,target-off); };
-  en.onclick=ev=>{ const w=ev.target.closest(".w"); if(!w||w.classList.contains("act")){ closePop(); return; } wpOpen(w); };
+  en.onclick=ev=>{ const w=ev.target.closest(".w"); if(w) wpOpen(w); };
 }
 /* 英語版の単語タップ：辞書（./dict/。tools/dict_build.py で作る）を引いて、画面の端に小窓で意味を出す。
    先に出すのは ①記事に付いている意味（[[語|意味]]。2026-12-24までの号）②熟語 ③手書きの「ニュースでの意味」、その下に辞書の意味 */
 const WP={files:{}, phr:null, seq:0};
 const wpGet=n=>WP.files[n]||(WP.files[n]=fetch("./dict/"+n+".json?v=1").then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete WP.files[n]; throw e; }));
 const wpLook=w=>{ const c=w[0]; return /[a-z]/.test(c)?wpGet(c).then(d=>Object.prototype.hasOwnProperty.call(d,w)?d[w]:null):Promise.resolve(null); };
+/* 小窓が出ているときは、どこを押しても（別の単語や小窓の上でも）消えるだけ。上の帯のボタンは、消したうえでそのまま働く */
+document.getElementById("detail").addEventListener("click",ev=>{ if(!document.getElementById("wpop")) return; wpClose();
+  if(!ev.target.closest(".dhead")){ ev.stopPropagation(); ev.preventDefault(); } },true);
 function wpWrap(en){
   if(en.dataset.w) return; en.dataset.w="1";
   const roots=[en.querySelector(".entitle"),en.querySelector(".enbody")].filter(Boolean), re=/[A-Za-z][A-Za-z\u00C0-\u024F]*(?:['’\-][A-Za-z\u00C0-\u024F]+)*/g;
@@ -594,7 +597,7 @@ async function wpOpen(el){
   const raw=el.textContent, w=raw.replace(/’/g,"'").toLowerCase().replace(/'s$/,"").replace(/'$/,"");
   el.classList.add("act");
   const box=document.createElement("div"); box.id="wpop"; box.setAttribute("role","dialog"); box.innerHTML='<button class="wx" aria-label="閉じる">閉じる</button><div class="wb"><b>'+esc(raw)+'</b><p class="wl">調べています</p></div>';
-  document.getElementById("detail").appendChild(box); box.onclick=ev=>{ ev.stopPropagation(); if(ev.target.closest(".wx")) wpClose(); };
+  document.getElementById("detail").appendChild(box); 
   const place=()=>{ const r=el.getBoundingClientRect(), top=r.bottom+14>innerHeight-box.offsetHeight-14; box.classList.toggle("top",top); if(top) box.style.top=((document.querySelector(".dhead")||{offsetHeight:0}).offsetHeight+8)+"px"; else box.style.top=""; };
   place();
   const head=(t,ipa)=>'<b>'+esc(t)+'</b>'+(ipa?'<i>/'+esc(ipa)+'/</i>':''), ol=a=>a.length>1?'<ol>'+a.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>':'<p>'+esc(a[0])+'</p>';
