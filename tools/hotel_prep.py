@@ -6,10 +6,13 @@
   prev_src.txt … 過去版の主要出典URL（source_url。1行1件）
   prev_all.txt … 過去版の副出典も含む全URL
   cases.txt    … 過去版の「日付 見出し | 主要出典URL | tags」（新しい順）
+  prev_stories.txt … 続報の飛び先にできる記事（tools/story.py）。1行 = 号/id | 見出し | 要約
   feeds.txt    … 直近N日のRSS一覧（[既使用] は過去版で使ったURL）
 過去版は hotel/articles.json・hotel/archive/*.json と、git 履歴にある hotel/articles.json の全版から集める。
 """
 import json, glob, os, sys, subprocess, re, html, email.utils, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import story
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
@@ -68,6 +71,7 @@ def main(work, days):
         open(os.path.join(work, fn), "w", encoding="utf-8").write("\n".join(L) + "\n")
         print("  %s %d件" % (fn, len(L)))
     w("prev_src.txt", src); w("prev_all.txt", allu); w("cases.txt", sorted(cases, reverse=True))
+    story.write_list("hotel", work)
     ds = sorted(k for k in iss if k)
     print("過去版 %d版（%s〜%s）" % (len(ds), ds[0], ds[-1]))
     used = set(allu)

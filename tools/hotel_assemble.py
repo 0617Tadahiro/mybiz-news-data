@@ -12,7 +12,7 @@ English 版（en）も tools/en_check.py で調べる（hotel/en_style.md）。
 """
 import json, glob, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import en_check
+import en_check, story
 from collections import Counter
 
 KEYS = ["headline", "original_title", "summary_short", "summary_long", "body", "structure", "source_name", "source_url",
@@ -50,7 +50,9 @@ def check(o, prev):
         if h not in b: p.append("見出しが無い:" + h)
     if "## 立場別の示唆" in b or "## 用語メモ" in b: p.append("廃止した見出しがある")
     n = blen(b)
-    if not 1500 <= n <= 2600: p.append("body %d字（1500〜2500）" % n)
+    lo, hi = {"経緯あり": (1500, 3900), "続報": (1100, 2600)}.get(o.get("story"), (1500, 2600))
+    if not lo <= n <= hi: p.append("body %d字（%d〜%d）" % (n, lo, hi - 100))
+    p += story.check("hotel", o)
     if not re.search(r"^\*\*用語\*\*：〈", b, re.M): p.append("用語の箱が無い")
     for l in b.split("\n"):
         if re.match(r"^\*\*(用語|補足)\*\*：", l) and not re.match(r"^\*\*(用語|補足)\*\*：〈[^〉]+〉\S", l):
@@ -87,6 +89,8 @@ def load(work, sym):
             o["source_url"] = o["sources"][0].get("url", ""); o["source_name"] = o["sources"][0].get("name", "")
         o["body"] = fixboxes(o["body"])
         o["trend"] = bool(a.get("trend", False))
+        o["story"] = a.get("story", "")
+        if a.get("prev"): o["prev"] = a["prev"]
         if a.get("en"): o["en"] = a["en"]
         o["_from"] = sym
         out.append(o)
@@ -128,6 +132,7 @@ def main(argv):
         if srcs.count(o["source_url"]) > 1: ps.append("主要出典がこの版の中で重複")
         for p in ps:
             print("PROB %s(%s) %s: %s" % (o["id"], o["_from"], o["headline"][:24], p)); bad = 1
+        story.resolve("hotel", o)
     if len(imgs) != len(set(imgs)): print("PROB 写真の img が重複"); bad = 1
     if len(meds) != len(set(meds)): print("PROB media の url が重複"); bad = 1
     print("合計 %d本" % len(arts))
@@ -136,6 +141,7 @@ def main(argv):
     print("AI候補（見出し・要約に語がある）%d本" % len(ai)); [print("   -", h) for h in ai]
     print("最先端 %d本 %s" % (sum(1 for o in arts if o["tags"][:1] == ["最先端"]), dict(Counter(o["tags"][1] for o in arts if o["tags"][:1] == ["最先端"] and len(o["tags"]) > 1))))
     ew = [en_check.stats(o) for o in arts if o.get("en")]
+    print("顛末", {k: sum(1 for o in arts if o.get("story") == k) for k in story.KINDS})
     print("English 版 %d本・合計%d語" % (len(ew), sum(x[0] for x in ew)))
     print("trend %d本 / なぜの箱 %d本 / 体制 %d本" % (sum(1 for o in arts if o["trend"]), sum(1 for o in arts if "**補足**：〈なぜ" in o["body"]), sum(1 for o in arts if o["structure"])))
     for o in arts:

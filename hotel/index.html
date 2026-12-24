@@ -47,7 +47,13 @@
   .detail{display:none;background:#fff;position:fixed;inset:0;overflow-y:auto;z-index:60;-webkit-overflow-scrolling:touch}
   .detail.on{display:block}
   .dhead{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;align-items:center;gap:8px}
-  .back{border:0;background:#f0f2f5;border-radius:10px;padding:8px 13px;font-size:14px;font-weight:700;cursor:pointer}
+  .back{display:flex;align-items:center;justify-content:center;width:44px;height:40px;margin:-4px 0 -4px -8px;padding:0;border:0;background:none;color:var(--ink,#222);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .back::before{content:"";width:11px;height:11px;margin-left:5px;border-left:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(45deg)}
+  .detail{touch-action:pan-y pinch-zoom}
+  .detail.under{z-index:59;pointer-events:none}
+  .prevbox{display:block;width:100%;margin:16px 0 4px;padding:12px 14px;box-sizing:border-box;text-align:left;border:1px solid var(--line,#e3e3e3);border-left:4px solid var(--navy,#1f3a5f);border-radius:8px;background:#f7f9fc;color:inherit;font:inherit;font-size:14px;line-height:1.6;cursor:pointer}
+  .prevbox b{display:block;margin-top:2px;color:var(--navy,#1f3a5f);text-decoration:underline;text-underline-offset:3px}
+  .detail.slide{box-shadow:-10px 0 26px rgba(0,0,0,.18);will-change:transform}
   .dwrap{max-width:720px;margin:0 auto;padding:0 0 60px}
   .dimg{width:100%;height:220px;object-fit:cover;display:block;background:#e6e9ee}
   .dph{width:100%;height:170px;display:flex;align-items:flex-end;padding:16px;color:#fff}
@@ -182,7 +188,7 @@
 <div class="list" id="list"></div>
 
 <div class="detail" id="detail">
-  <div class="dhead"><button class="back" id="backBtn">← 一覧へ</button></div>
+  <div class="dhead"><button class="back" id="backBtn" aria-label="戻る"></button></div>
   <div class="dwrap" id="detailBody"></div>
 </div>
 
@@ -529,7 +535,7 @@ function enHTML(a){
   }
   endNote(); endTerms();
   const n=String(e.body||"").replace(/\{\{[^}]*\}\}/g,"").replace(/\[\[([^|\]]+)\|[^\]]*\]\]/g,"$1").replace(/^##.*$/mg,"").replace(/\*\*(Term|Note)\*\*:/g,"").split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length;
-  return '<h1 class="entitle">'+esc(e.headline||"")+'</h1><div class="enmeta">English'+(e.level?' ・ Level '+esc(String(e.level)):'')+' ・ 約'+n+'語'+(matchMedia('(pointer:coarse)').matches?' ・ 単語をタップで意味'+(J.length?' ・ 文を長押しで訳':''):' ・ 単語をクリックで意味'+(J.length?' ・ 文を右クリックで訳':''))+'</div><div class="enbody">'+html+'</div>';
+  return '<h1 class="entitle">'+esc(e.headline||"")+'</h1><div class="enmeta">English'+(e.level?' ・ Level '+esc(String(e.level)):'')+' ・ 約'+n+'語'+(matchMedia('(pointer:coarse)').matches?' ・ 単語をタップで意味'+(J.length?' ・ 文を長押しで訳':''):' ・ 単語をクリックで意味'+(J.length?' ・ 文を右クリックで訳':''))+'</div>'+prevBox(a,true)+'<div class="enbody">'+html+'</div>';
 }
 function addEnglish(a){
   document.querySelectorAll(".dhead .langsw").forEach(x=>x.remove());
@@ -662,8 +668,27 @@ async function wpOpen(el){
   box.insertAdjacentHTML("beforeend", out.join("")||'<div class="wb"><b>'+esc(raw)+'</b><p class="wl">'+(fail?"辞書を読み込めませんでした。通信できるところでもう一度タップしてください":"辞書にない語です（人名・会社名・地名など）")+'</p></div>');
   place();
 }
+/* 続報の記事：これまでの経緯が書いてある前の記事へ飛ぶ箱（記事の prev）。戻ると続報の記事の元の位置に戻る */
+const PREVS={}; let BACK=[];
+function findArt(id){ return ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id)||PREVS[id]; }
+function prevBox(a,en){ const p=a&&a.prev, m=p&&String(p.issue||"").match(/^\d{4}-(\d{2})-(\d{2})/); if(!m) return "";
+  const mon=["January","February","March","April","May","June","July","August","September","October","November","December"][m[1]-1];
+  return '<button class="prevbox" onclick="openPrev(\''+a.id+'\')">'+(en?"The story so far is in our "+mon+" "+(+m[2])+" article.":"これまでの経緯は、"+(+m[1])+"月"+(+m[2])+"日の記事に書いてあります。")+'<b>'+esc((en&&p.headline_en)||p.headline||"")+'</b></button>'; }
+async function openPrev(id){ const a=findArt(id), p=a&&a.prev; if(!p) return;
+  try{ let d=ARCHCACHE[p.issue]||(LATEST&&String(LATEST.generated_at).slice(0,10)===p.issue?LATEST:null);
+    if(!d){ try{ d=await fetchData(ARCH_DIR+p.issue+".json"); }catch(e){ d=await fetchData("https://raw.githubusercontent.com/0617Tadahiro/mybiz-news-data/"+p.at); } }
+    const t=(d.articles||[]).find(x=>x.id===p.id||x.headline===p.headline||uniq(x).id===uniq(p).id); if(!t) throw new Error("no article");
+    const u=uniq(t); PREVS[u.id]=u; const det=document.getElementById("detail"), on=document.querySelector(".dhead .langsw button.on"), en=!!(on&&on.dataset.l==="en"), y=det.scrollTop;
+    dropUnder(); const c=det.cloneNode(true); c.className="detail on under"; c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id")); c.querySelectorAll("iframe").forEach(x=>x.remove()); det.after(c); c.scrollTop=y;
+    BACK.push({id,y,en}); try{ history.pushState({detail:BACK.length+1},""); }catch(e){}
+    openDetail(u.id); if(en) toEnglish();
+  }catch(e){ toast("前の記事を読み込めませんでした"); } }
+function toEnglish(){ const b=document.querySelector('#detail .langsw button[data-l="en"]'); if(b) b.click(); }
+function dropUnder(){ document.querySelectorAll(".detail.under").forEach(x=>x.remove()); }
+function backOne(){ const b=BACK.pop(); if(!b||!findArt(b.id)){ closeDetail(); return; } openDetail(b.id); if(b.en) toEnglish(); document.getElementById("detail").scrollTop=b.y; dropUnder(); }
+window.openPrev=openPrev;
 function openDetail(id){
-  const a=ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id); if(!a)return;
+  const a=findArt(id); if(!a)return;
   markRead(a);   // 開いた＝既読
   const mb = mediaBlock(a);
   const img = heroQuote(a) ? quoteFigure(heroQuote(a), true) : (mb.includes('class="dph"') ? "" : `<figure class="qfig qhero">${mb}</figure>`);
@@ -675,23 +700,25 @@ function openDetail(id){
       ${a.original_title?`<div class="otitle">原題：${esc(a.original_title)}</div>`:""}
       <div class="dmeta">${fmtd(a.datetime)}${a.region?`　${esc(a.region==="国内"?"国内":(a.country||"海外"))}`:""}${a.source_name?`　出典：${esc(a.source_name)}`:""}</div>
       ${img}${credit}${photoLink(a)}
+      ${prevBox(a)}
       <div class="body">${placeStruct(embedAfterFirst(withFigures(withQuotes(md(a.body, a), a), a), a), a)}</div>
       ${srcs?`<div class="sources"><h4>出典</h4>${srcs}</div>`:""}
       <div class="actions"><button class="btn btn-save ${isSaved(a.id)?'on':''}" id="saveBtn" onclick="toggleSave('${a.id}',true)">${isSaved(a.id)?'保存済み':'保存する'}</button></div>
     </div>`;
-  listScrollY = window.scrollY; document.getElementById("detail").classList.add("on"); pushDetailState(); addEnglish(a); activateEmbeds();
+  if(!document.getElementById("detail").classList.contains("on")) listScrollY = window.scrollY;
+  slideReset(); document.getElementById("detail").classList.add("on"); pushDetailState(); addEnglish(a); activateEmbeds();
   document.getElementById("detail").scrollTo(0,0);
   document.getElementById("bnav").classList.add("hide");   // 記事を開いたらナビを隠す
 }
 /* 一覧のスクロール位置を覚えて、戻ったらそこへ戻す。端末の「戻る」でも一覧に戻る */
 let listScrollY = 0;
 function pushDetailState(){ try{ if(!(history.state && history.state.detail)) history.pushState({detail:1}, ""); }catch(e){} }
-function backToList(){ if(history.state && history.state.detail){ history.back(); } else { closeDetail(); } }
-window.addEventListener("popstate", ()=>{ if(document.getElementById("detail").classList.contains("on")) closeDetail(); });
+function backToList(){ if(history.state && history.state.detail){ history.back(); } else { BACK.length?backOne():closeDetail(); } }
+window.addEventListener("popstate", ()=>{ if(document.getElementById("detail").classList.contains("on")) BACK.length?backOne():closeDetail(); });
 try{ if(history.state && history.state.detail) history.replaceState(null, ""); }catch(e){}
 function closeDetail(){
-  wpClose();
-  document.getElementById("detail").classList.remove("on");
+  wpClose(); BACK=[]; dropUnder();
+  document.getElementById("detail").classList.remove("on"); slideReset();
   document.getElementById("bnav").classList.remove("hide"); // 一覧に戻ったら出す
   render();                                                 // 既読の見た目を反映
   const y = listScrollY; lastY = y;                         // 開く前の位置に戻す
@@ -700,7 +727,7 @@ function closeDetail(){
 }
 
 function toggleSave(id,inDetail){
-  const a=ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id); if(!a)return;
+  const a=findArt(id); if(!a)return;
   if(isSaved(id)){ saved=saved.filter(x=>x.id!==id); toast("保存を解除しました"); }
   else { saved.unshift(a); toast("保存しました"); }
   persist(); render();
@@ -711,7 +738,7 @@ async function ask(q,id){
   q=(q||"").trim(); if(!q)return;
   const ans=document.getElementById("aiAns");
   if(!AI_ENDPOINT){ ans.textContent="AI機能はまだ設定されていません。"; return; }
-  const a=ARTICLES.find(x=>x.id===id)||saved.find(x=>x.id===id)||{};
+  const a=findArt(id)||{};
   ans.innerHTML='<span class="thinking">AIが考えています…</span>';
   try{
     const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,title:a.headline,context:(a.summary_long||"")+"\n\n"+(a.body||"")})});
@@ -721,6 +748,21 @@ async function ask(q,id){
 }
 
 document.getElementById("backBtn").onclick=backToList;
+/* 記事を右へスライドすると戻る（3つのアプリで同じ作り）。縦に動かし始めた指では動かさない */
+function slideReset(){ const d=document.getElementById("detail"); d.classList.remove("slide"); d.style.transition=d.style.transform=""; }
+(function(){
+  const d=document.getElementById("detail"); let sx=0, sy=0, st=0, dx=0, m="none";
+  const sideways=el=>{ for(;el&&el!==d;el=el.parentElement){ if(/(auto|scroll)/.test(getComputedStyle(el).overflowX)&&el.scrollWidth>el.clientWidth+2) return true; } return false; };
+  const put=(x,anim)=>{ d.style.transition=anim?"transform .2s ease-out":"none"; d.style.transform="translateX("+x+"px)"; };
+  d.addEventListener("touchstart",e=>{ if(m==="done") return; m="none"; if(e.touches.length!==1||sideways(e.target)) return; const t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now(); dx=0; m=""; },{passive:true});
+  d.addEventListener("touchmove",e=>{ if(m==="done"){ if(e.cancelable) e.preventDefault(); return; } if(m==="none") return; const t=e.touches[0], x=t.clientX-sx, y=t.clientY-sy;
+    if(!m){ if(Math.abs(x)<10&&Math.abs(y)<10) return; if(e.touches.length>1||x<0||x<Math.abs(y)*1.4){ m="none"; return; } m="h"; wpClose(); d.classList.add("slide"); }
+    if(e.cancelable) e.preventDefault(); dx=Math.max(0,x); put(dx,false); },{passive:false});
+  const end=ok=>{ if(m!=="h"){ if(m!=="done") m="none"; return; }
+    if(ok&&(dx>innerWidth*.3||(dx>40&&Date.now()-st<260))){ m="done"; put(innerWidth,true); setTimeout(()=>{ m="none"; document.getElementById("backBtn").click(); setTimeout(()=>{ if(d.classList.contains("slide")) slideReset(); },600); },200); }
+    else { m="none"; put(0,true); setTimeout(()=>{ if(m!=="h") slideReset(); },210); } };
+  d.addEventListener("touchend",()=>end(true),{passive:true}); d.addEventListener("touchcancel",()=>end(false),{passive:true});
+})();
 window.openDetail=openDetail; window.toggleSave=toggleSave; window.ask=ask; window.setCat=setCat; window.setMode=setMode; window.load=load;
 
 /* 一覧を下にスクロール中はナビを隠す（上に戻すと再表示） */
