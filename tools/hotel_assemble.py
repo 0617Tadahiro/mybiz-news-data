@@ -10,14 +10,15 @@ English 版（en）も tools/en_check.py で調べる（hotel/en_style.md）。
 用語・補足の箱の〈〉抜け（「**用語**：語　説明」の形）は自動で直す。
 問題があれば PROB 行を出して終了コード1（issue.json は書く）。
 """
-import json, glob, os, re, sys, datetime
+import json, glob, os, re, sys, datetime, shutil
+import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import en_check, story
 from collections import Counter
 
 KEYS = ["headline", "original_title", "summary_short", "summary_long", "body", "structure", "source_name", "source_url",
         "sources", "region", "country", "category", "tags", "datetime", "image_url", "image_credit", "image_source_url",
-        "media", "quote_photos", "photo_link"]
+        "media", "quote_photos", "photo_link", "figures"]
 CATS = {"AI・テック", "予約・流通", "収益・価格", "人材・運営", "ゲスト・旅行者", "ブランド・経営", "不動産・投資", "規制・サステナ"}
 KATA = ["ブッキング", "アコー", "ハイアット", "ヒルトン", "マリオット", "ウィンダム", "エアビー", "グーグル", "エクスペディア", "アマデウス"]
 HEADS = ["## 何が起きたか", "## 背景", "## 仕組みと数字", "## 日本のホテルへの影響"]
@@ -70,6 +71,7 @@ def check(o, prev):
     if o["source_url"] in prev: p.append("主要出典が過去版と重複")
     for x in o["quote_photos"]:
         if x.get("render") and "完成予想図" not in x.get("caption", ""): p.append("render の caption に「完成予想図」が無い")
+    if len(o.get("figures") or []) > 1: p.append("図は1枚まで")
     p += ["English 版: " + x for x in en_check.check_en(o)]
     return p
 
@@ -81,7 +83,7 @@ def load(work, sym):
     for a in L:
         o = {}
         for k in KEYS:
-            o[k] = a.get(k, [] if k in ("sources", "tags", "quote_photos") else "")
+            o[k] = a.get(k, [] if k in ("sources", "tags", "quote_photos", "figures") else "")
         for k in ("image_url", "image_credit", "image_source_url"): o[k] = ""
         if not isinstance(o["media"], dict): o["media"] = {"type": "", "id": "", "url": "", "owner": ""}
         if not isinstance(o["photo_link"], dict): o["photo_link"] = {"url": "", "site": ""}
@@ -133,6 +135,17 @@ def main(argv):
         for p in ps:
             print("PROB %s(%s) %s: %s" % (o["id"], o["_from"], o["headline"][:24], p)); bad = 1
         story.resolve("hotel", o)
+        for k, fg in enumerate(o.get("figures") or [], 1):
+            src = os.path.join(work, fg.get("src", ""))
+            try:
+                ET.parse(src)
+            except Exception as e:
+                print("PROB %s 図が読めない: %s %s" % (o["id"], fg.get("src"), e)); bad = 1; continue
+            day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
+            new = "figs/%s-%s-%d.svg" % (day, o["id"], k)
+            os.makedirs(os.path.join(ROOT, "hotel", "figs"), exist_ok=True)
+            shutil.copyfile(src, os.path.join(ROOT, "hotel", new))
+            fg["src"] = new
     if len(imgs) != len(set(imgs)): print("PROB 写真の img が重複"); bad = 1
     if len(meds) != len(set(meds)): print("PROB media の url が重複"); bad = 1
     print("合計 %d本" % len(arts))

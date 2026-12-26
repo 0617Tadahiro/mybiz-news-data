@@ -44,7 +44,7 @@
 - 契約形態：ブランドの話では「看板」とぼかさず FC／MC（運営受託）／リース等を書く（一次情報で確認できたときだけ）。ホテル会社を FC の主語にしない（×「Hilton が FC で」→〇「Hilton とのフランチャイズ契約で」）。structure キーに「契約形態：FC ／ ブランド：◯ ／ 運営：◯ ／ 所有：◯」（分かる項目だけ、この順、「 ／ 」区切り）。structure がある記事は、体制を説明した段落の直後に `**体制**` とだけ書いた行をちょうど1つ置く。無い記事は "" で行も置かない。
 
 ## 写真・動画
-- image_url・image_credit・image_source_url は常に ""。報道機関の画像・無料素材・他の記事のスクショは使わない。自作の図・会社ロゴは使わない（figures・note_logos は入れない）。
+- image_url・image_credit・image_source_url は常に ""。報道機関の画像・無料素材・他の記事のスクショは使わない。会社ロゴは使わない（note_logos は入れない）。自作の図は必要なときだけ（作り方は hotel/reader_notes.md の「図」）。図がなければ figures は []。
 - quote_photos：当事者の公式サイト・公式プレスリリース（PR TIMES 当事者リリース含む）・ブランドのニュースルームの画像だけ。img は curl -sI で 200 かつ image/、page も 200。形 `{"img","page","site","credit","caption","section","kind":"引用|プレス素材","render":false}`。1枚目は主題の全体像。新規開業・改装は 実写→公式の完成予想図（"render":true、caption に「完成予想図」）→photo_link の順。AI生成画像は不可。半分程度の記事に付ける目安。事故・不祥事の記事には付けない。
 - photo_link：写真が無い記事で主役施設の公式サイトに写真ページがあれば `{"url","site":"◯◯ 公式サイト"}`（200確認）。無ければ `{"url":"","site":""}`。
 - media：当事者の公式YouTube（oembed が200のものだけ：`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`）。無ければ `{"type":"","id":"","url":"","owner":""}`。
