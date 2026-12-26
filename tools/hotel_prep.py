@@ -28,7 +28,10 @@ FEEDS = [("Hotel Business", "https://hotelbusiness.com/feed/", "full"),
          ("FTC", "https://www.ftc.gov/feeds/press-release.xml", "html"),
          ("EU Commission", "https://ec.europa.eu/commission/presscorner/api/rss?language=en", "html"),
          ("トラベルボイス", "https://www.travelvoice.jp/feed", "html"),
-         ("観光経済新聞", "https://www.kankokeizai.com/feed/", "html")]
+         ("観光経済新聞", "https://www.kankokeizai.com/feed/", "html"),
+         ("訪日ラボ", "https://honichi.com/feed/", "html"),
+         ("トライシー", "https://www.traicy.com/feed", "html"),
+         ("Hosteltur", "https://www.hosteltur.com/feed", "html")]
 
 
 def issues():
@@ -86,10 +89,14 @@ def main(work, days):
     for name, url, kind in FEEDS:
         raw = subprocess.run(["curl", "-s", "-m", "30", "-L", "-A", UA, url], capture_output=True, text=True).stdout
         for it in re.findall(r"(?s)<item>(.*?)</item>", raw):
+            d = f(it, "pubDate").strip()
             try:
-                dt = email.utils.parsedate_to_datetime(f(it, "pubDate"))
+                dt = email.utils.parsedate_to_datetime(d)
             except Exception:
-                continue
+                try:   # トラベルボイスは「2026-12-25 14:33:54 +0900」の形
+                    dt = datetime.datetime.strptime(d, "%Y-%m-%d %H:%M:%S %z")
+                except Exception:
+                    continue
             if dt < cut:
                 continue
             rows.append((dt, name, kind, c(f(it, "title")), c(f(it, "link")), c(f(it, "content:encoded")) or c(f(it, "description"))))
