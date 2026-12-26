@@ -33,17 +33,18 @@ def main(path):
                 json.dump(prev, f, ensure_ascii=False, separators=(",", ":"))
             print(f"archived {day} ({len(prev['articles'])}件)")
 
-    days = sorted((f[:-5] for f in os.listdir(adir)
-                   if f.endswith(".json") and f != "index.json"), reverse=True)
+    # 同じ日に2号ある「2026-12-27-am」のような名前もあるので、ファイル名ではなく各号の generated_at で並べる
+    docs = {}
+    for f in os.listdir(adir):
+        if f.endswith(".json") and f != "index.json":
+            docs[f[:-5]] = json.load(open(os.path.join(adir, f), encoding="utf-8"))
+    days = sorted(docs, key=lambda k: (docs[k].get("generated_at", ""), k), reverse=True)
     for old in days[KEEP:]:
         os.remove(os.path.join(adir, old + ".json"))
         print(f"removed {old}")
     days = days[:KEEP]
 
-    idx = []
-    for day in days:
-        d = json.load(open(os.path.join(adir, day + ".json"), encoding="utf-8"))
-        idx.append({"date": day, "count": len(d.get("articles", []))})
+    idx = [{"date": day, "count": len(docs[day].get("articles", []))} for day in days]
     with open(os.path.join(adir, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"app": new.get("app", ""), "today": today, "dates": idx},
                   f, ensure_ascii=False, indent=1)
