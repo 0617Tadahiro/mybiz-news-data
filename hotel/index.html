@@ -584,7 +584,7 @@ function addEnglish(a){
 /* 英語版の単語タップ：辞書（./dict/。tools/dict_build.py で作る）を引いて、画面の端に小窓で意味を出す。
    先に出すのは ①記事に付いている意味（[[語|意味]]。2026-12-24までの号）②熟語 ③手書きの「ニュースでの意味」、その下に辞書の意味 */
 const WP={files:{}, phr:null, seq:0};
-const wpGet=n=>WP.files[n]||(WP.files[n]=fetch("./dict/"+n+".json?v=2").then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete WP.files[n]; throw e; }));
+const wpGet=n=>WP.files[n]||(WP.files[n]=fetch("./dict/"+n+".json?v=3").then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(e=>{ delete WP.files[n]; throw e; }));
 const wpLook=w=>{ const c=w[0]; return /[a-z]/.test(c)?wpGet(c).then(d=>Object.prototype.hasOwnProperty.call(d,w)?d[w]:null):Promise.resolve(null); };
 /* 単語の小窓か文の訳が出ているときは、どこを押しても（別の単語の上でも）消えるだけ。ボタンとリンクは、消したうえでそのまま働く */
 document.getElementById("detail").addEventListener("click",ev=>{
@@ -649,6 +649,12 @@ async function wpOpen(el){
           if(!v[2]){ /* 辞書の熟語は、最後の語の複数形か、take over のような動詞句の語形変化だけを同じとみなす */
             const vw=v[0].toLowerCase().split(" "), tw=ws.map(x=>x.textContent.toLowerCase().replace(/’/g,"'")), part=/^(up|out|off|on|in|over|down|away|to|for|with|of|from|into|at|about|by|back|through|together|around|along)$/.test(vw[vw.length-1]);
             if(!vw.every((q,i)=>q===tw[i]||(i===vw.length-1&&(q+"s"===tw[i]||q+"es"===tw[i]))||(i===0&&part))) continue; } ws.forEach(x=>x.classList.add("act")); out.push('<div class="wb">'+head(v[0])+'<p>'+esc(v[1])+'</p></div>'); break find; } }
+    if(!out.length&&ph.s){   /* 間に言葉が入る熟語（sort it out）：タップした語が動詞か後ろの語で、間が1〜4語・区切り記号なし */
+      const all=wpOpen.list, at=all.indexOf(el);
+      find2: for(let gap=1;gap<=4;gap++) for(const i of [at,at-gap-1]){ const v1=all[i], v2=all[i+gap+1]; if(!v1||!v2) continue;
+        const k=wpStem(v1.textContent,ph.i)+" "+wpStem(v2.textContent,ph.i); if(!Object.prototype.hasOwnProperty.call(ph.s,k)) continue;
+        const rg=document.createRange(); rg.setStartAfter(v1); rg.setEndBefore(v2); if(/[.,;:!?()"“”]/.test(rg.toString())) continue;
+        const v=ph.p[k]; [v1,v2].forEach(x=>x.classList.add("act")); out.push('<div class="wb">'+head(v[0])+'<p>'+esc(v[1])+'</p></div>'); break find2; } }
     }
     const T=x=>Object.prototype.hasOwnProperty.call(ph.t,x)?ph.t[x]:"";
     /* 単語：そのままの形 → 元の形（went→go）→ 語尾を外した形 */

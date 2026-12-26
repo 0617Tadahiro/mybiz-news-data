@@ -93,8 +93,42 @@ def check_en(a, lv=None):
         if y not in jb:
             p.append("年 %s が日本語の本文に無い（数字を確かめる）" % y)
     p += check_ja(b, jb)
+    p += check_phrases(plain(body))
     p += check_pairs(b)
     return p
+
+
+def check_phrases(t):
+    """熟語（動詞＋out・up など）が、タップの辞書にあるかを確かめる。"""
+    for f in ("news/dict/phrases.json", "hotel/dict/phrases.json"):
+        f = os.path.join(ROOT, f)
+        if os.path.exists(f):
+            break
+    else:
+        return []
+    d = json.load(open(f, encoding="utf-8"))
+    irr = d.get("i", {})
+    verbs = {k.split()[0] for k, v in d["p"].items() if len(v) > 2 and re.search(r" (out|up|off|down|away|back)$", v[0])}
+    bad = []
+    for v, q in re.findall(r"\b([A-Za-z]+) (out|up|off|down|away|back)\b(?!-)(?! to \d| \d|\s*\d)", t):
+        k = _stem(v, irr)
+        if k in verbs and k + " " + q not in d["p"] and v + " " + q not in bad:
+            bad.append(v + " " + q)
+    return ["タップの辞書にない熟語。易しい言い方にする: " + "、".join(bad[:5])] if bad else []
+
+
+def _stem(w, irr):
+    """tools/dict_build.py の stem() と同じ規則。"""
+    w = w.lower()
+    w = irr.get(w, w)
+    if len(w) > 4 and re.search(r"(ies|ied)$", w): return w[:-3] + "y"
+    if len(w) > 5 and w.endswith("ing"): w = w[:-3]
+    elif len(w) > 4 and w.endswith("ed"): w = w[:-2]
+    elif len(w) > 4 and re.search(r"(ss|sh|ch|x)es$", w): w = w[:-2]
+    elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"): w = w[:-1]
+    if len(w) > 3 and w[-1] == w[-2] and w[-1] not in "aeiouls": w = w[:-1]
+    if len(w) > 3 and w.endswith("e"): w = w[:-1]
+    return w
 
 
 def norm(t):
