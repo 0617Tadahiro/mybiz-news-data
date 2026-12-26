@@ -15,6 +15,7 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # レベルごと：1文の平均語数の上限, 1文の最長
 LEVELS = {1: (15, 26), 2: (20, 32), 3: (25, 40), 4: (30, 50)}
+SHORT = {2: 14, 3: 17}   # 平均がこれより短いと、レベルより易しすぎる
 HEADS = {"何が起きたか": "What happened", "背景": "Background", "仕組みと数字": "How it works",
          "日本のホテルへの影響": "What it means for hotels in Japan", "本で読み解く": "What the book says"}
 JA = re.compile(r"\{\{([^}]*)\}\}")
@@ -86,6 +87,8 @@ def check_en(a, lv=None):
         avg = sum(ss) / len(ss)
         if avg > avg_max + 1.5:
             p.append("1文の平均 %.1f語（レベル%dは%d語まで）" % (avg, lv, avg_max))
+        if avg < SHORT.get(lv, 0):
+            p.append("1文の平均 %.1f語。レベル%dには短すぎる（%d語以上。短い文をつなぐ）" % (avg, lv, SHORT[lv]))
         longs = [x for x in ss if x > long_max]
         if longs:
             p.append("長すぎる文が%d個（%s語。レベル%dは%d語まで）" % (len(longs), ",".join(map(str, longs[:4])), lv, long_max))
