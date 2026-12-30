@@ -7,12 +7,13 @@
   prev_all.txt … 過去版の副出典も含む全URL
   cases.txt    … 過去版の「日付 見出し | 主要出典URL | tags」（新しい順）
   prev_stories.txt … 続報の飛び先にできる記事（tools/story.py）。1行 = 号/id | 見出し | 要約
+  funds.txt    … 投資ファンドとホテル・不動産の調査会社の新着、ファンドの報道の見出し（tools/fund_feeds.py。1分ほど）。☆はホテル・観光
   feeds.txt    … 直近N日のRSS一覧（[既使用] は過去版で使ったURL）
 過去版は hotel/articles.json・hotel/archive/*.json と、git 履歴にある hotel/articles.json の全版から集める。
 """
 import json, glob, os, sys, subprocess, re, html, email.utils, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import story
+import story, fund_feeds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
@@ -107,6 +108,10 @@ def main(work, days):
         out.append("      %s  (body %d字)" % (link, len(body)))
     open(os.path.join(work, "feeds.txt"), "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("  feeds.txt", out[0])
+    try:
+        fund_feeds.run(work, 7, hotel=True)
+    except Exception as e:   # 取れなくても版づくりは続ける
+        print("  funds.txt を作れなかった:", e)
 
 
 if __name__ == "__main__":
