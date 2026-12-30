@@ -24,6 +24,10 @@ QUERIES = [
     ("hotels OR hotelier OR \"hotel chain\" OR Airbnb OR \"Booking.com\"", EN),
     ("tourism OR tourists OR \"tourist tax\" OR overtourism", EN),
 ]
+# 買収・提携の見出しだけを集める検索（2026-12-30、読者の指示）。Google は回数が増えると止められるので Bing ニュースを使う。
+# 件数が少ないので直近7日で引き、順位とは別の欄に出す
+DEALS = [(q, "ja-JP") for q in ("ホテル 買収", "ホテル 筆頭株主", "旅館 事業承継", "リゾート 譲渡", "スキー場 買収", "旅行会社 買収", "観光 資本業務提携", "ホテル 株主提案")] + \
+        [(q, "en-US") for q in ("hotel company takeover", "hotel activist investor", "travel company acquires", "hotel technology acquisition", "resort operator merger", "cruise OR airline takeover bid", "hotel deal collapses")]
 MAJOR = ["日本経済新聞", "日経", "NHK", "読売新聞", "朝日新聞", "毎日新聞", "時事", "共同通信", "産経", "Reuters", "ロイター", "AP News", "AFP",
          "BBC", "Bloomberg", "ブルームバーグ", "Financial Times", "Wall Street Journal", "WSJ", "New York Times", "Washington Post", "CNBC"]
 SKIP = re.compile(r"PR ?TIMES|PRワイヤー|Newswire|PRNewswire|Business Wire|アットプレス|@Press|ウォーカープラス|とれまが|公式|大学|openPR|Magzter|HotelBank|^Yahoo!|^MSN|Infoseek|Excite|ニコニコ|ライブドア|Webポータル|AOL|dメニュー", re.I)
@@ -102,6 +106,32 @@ def collect(work, days):
     return rows, log
 
 
+D_TRAVEL = re.compile(r"ホテル|旅館|リゾート|スキー場|温泉|旅行|観光|遊園地|テーマパーク|宿泊|民泊|航空|空港|クルーズ|フェリー|\bhotels?\b|resort|travel|tourism|cruise|airline|ferry|theme park|\bski\b|hospitality|casino|\binn\b|hostel", re.I)
+D_DEAL = re.compile(r"買収|子会社化|TOB|ＴＯＢ|資本業務提携|事業承継|事業譲|譲渡|譲受|筆頭株主|株主提案|出資|引き継|引継|再建|破産|倒産|統合|合併|MBO|非公開化|閉鎖危機|acqui|takeover|take-private|merger|activist|proxy fight|stake|\bbid\b|buyout|administration|liquidation|bankrupt|\bbuys\b|\bsells?\b", re.I)
+D_PR = re.compile(r"[&?]g=prt|/pr2/|/prs/|/pressrelease/|prtimes|press-release|news-release|straightpress|/release/")
+
+
+def deals(days=7):
+    cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)
+    out, bad, seen = [], [], set()
+    for q, mkt in DEALS:
+        time.sleep(2)
+        r = curl("https://www.bing.com/news/search?q=%s&format=rss&mkt=%s&qft=%s" % (U.quote(q), mkt, U.quote('interval="8"')))
+        its = re.findall(r"(?s)<item>(.*?)</item>", r)
+        if not its: bad.append("%s（%s）" % (q, r[-3:]))
+        for x in its:
+            try: dt = email.utils.parsedate_to_datetime(tag(x, "pubDate"))
+            except Exception: continue
+            s, t, l = tag(x, "News:Source"), tag(x, "title"), tag(x, "link")
+            m = re.search(r"[?&]url=([^&]+)", l)
+            k = re.sub(r"[\W_]", "", t)[:22]
+            u, d = U.unquote(m.group(1)) if m else l, t + " " + re.sub(r"<[^>]+>", " ", tag(x, "description"))
+            if dt < cut or k in seen or SKIP.search(s) or JUNK.search(t) or D_PR.search(u): continue
+            if not (D_TRAVEL.search(t) and D_DEAL.search(d)) and not (D_DEAL.search(t) and D_TRAVEL.search(d)): continue   # 題にどちらか、題か概要にもう片方
+            seen.add(k); out.append((dt, norm(s), t, u))
+    return sorted(out, reverse=True), ["買収の検索 %d回・見出し%d件%s" % (len(DEALS), len(out), "・0件：" + "、".join(bad) if bad else "")]
+
+
 def cluster(rows):
     rows = [r for r in rows if not SKIP.search(r[1]) and not JUNK.search(r[2])]
     G = [grams(r[2]) for r in rows]
@@ -151,6 +181,10 @@ def main():
         out += ["   - %s %s" % (x[1], x[2][:90]) for x in it[1:4]]
     out += ["", "大手1媒体だけが報じた見出し（重要なら拾う）"]
     out += ["- %s %s" % (s[0], it[0][2][:100]) for k, mj, s, it in top if k == 1 and mj and not it[0][2].startswith(("【", "［"))][:70]
+    dl, dlog = deals()
+    log += dlog
+    out += ["", "買収・提携の見出し（直近7日。◎は大手。決まりは reader_notes の「面白い買収の探し方」）"] + ["  " + l for l in dlog]
+    out += ["- %s %s%s %s\n    %s" % (d.strftime("%m-%d"), "◎" if is_major(x) else "", x, t[:110], u) for d, x, t, u in dl]
     open(os.path.join(work, "topics.txt"), "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("topics.txt 見出し%d件 → 2媒体以上の話題%d件" % (len(rows), len(multi)))
     for l in log: print("  " + l)
