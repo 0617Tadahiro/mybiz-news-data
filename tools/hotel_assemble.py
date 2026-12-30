@@ -54,7 +54,15 @@ def check(o, prev):
     lo, hi = {"経緯あり": (1500, 3900), "続報": (1100, 2600)}.get(o.get("story"), (1500, 2600))
     if not lo <= n <= hi: p.append("body %d字（%d〜%d）" % (n, lo, hi - 100))
     p += story.check("hotel", o)
-    if not re.search(r"^\*\*用語\*\*：〈", b, re.M): p.append("用語の箱が無い")
+    # 買収・投資の記事は読書カード新聞と同じ書き方（hotel/agent_spec.md「買収・投資の記事の書き方」。2026-12-30）
+    deal = re.search(r"買収|買い取|取得|売却|出資|TOB|MBO|合併|筆頭株主|子会社|上場", o["headline"]) and o["category"] in ("不動産・投資", "ブランド・経営", "AI・テック", "予約・流通")
+    if deal:
+        for need in ("**補足**：〈なぜ", "お金の流れをまとめると"):
+            if need not in b: p.append("買収・投資の記事に足りない:" + need)
+        for l in re.findall(r"^\*\*(?:用語|補足)\*\*：.*$", b, re.M):
+            m = re.search(r"のようなもの|に似てい|と似て|と考えるとよい|思い浮かべ|にたとえ|に近い", l)
+            if m: p.append("買収・投資の記事の箱にたとえ:" + l[max(0, m.start() - 20):m.end()])
+    elif o["category"] != "不動産・投資" and not re.search(r"^\*\*用語\*\*：〈", b, re.M): p.append("用語の箱が無い")
     for l in b.split("\n"):
         if re.match(r"^\*\*(用語|補足)\*\*：", l) and not re.match(r"^\*\*(用語|補足)\*\*：〈[^〉]+〉\S", l):
             p.append("箱の形:" + l[:30])
