@@ -52,12 +52,14 @@ HOTEL = [
 JA, EN = "hl=ja&gl=JP&ceid=JP:ja", "hl=en-US&gl=US&ceid=US:en"
 NEWS = [
     ("(KKR OR ブラックストーン OR カーライル OR ベインキャピタル OR フォートレス OR アポロ OR CVC OR EQT OR MBKパートナーズ OR 日本産業パートナーズ OR インテグラル OR アドバンテッジパートナーズ) (買収 OR 売却 OR TOB OR 出資 OR 非公開化)", JA),
+    ("(ポラリス OR ユニゾン OR ローンスター OR サーベラス OR PAG OR ウォーバーグ OR ブルックフィールド OR TPG OR ペルミラ OR アドベント) (ファンド) (買収 OR 売却 OR TOB OR 出資)", JA),
     ("(投資ファンド OR 買収ファンド) (買収 OR 売却 OR TOB OR MBO OR 非公開化 OR 再上場)", JA),
     ("(KKR OR Blackstone OR Carlyle OR \"Bain Capital\" OR Apollo OR TPG OR CVC OR EQT OR \"Warburg Pincus\") (acquire OR acquisition OR buyout OR takeover OR \"to sell\")", EN),
+    ("(\"Silver Lake\" OR \"Thoma Bravo\" OR \"Hellman & Friedman\" OR \"Clayton Dubilier\" OR \"General Atlantic\" OR Cerberus OR Ardian OR Brookfield OR \"Fortress Investment\") (acquire OR acquisition OR buyout OR takeover)", EN),
     ("\"private equity\" (buyout OR takeover OR \"take private\" OR IPO) (site:reuters.com OR site:bloomberg.com OR site:ft.com OR site:wsj.com OR site:cnbc.com OR site:bbc.com OR site:apnews.com)", EN),
 ]
 MAJOR = re.compile(r"日本経済新聞|日経|NHK|読売|朝日|毎日|産経|時事|共同|Reuters|ロイター|Bloomberg|ブルームバーグ|Financial Times|Wall Street Journal|WSJ|CNBC|BBC|AP News|New York Times", re.I)
-DROP = re.compile(r"PR ?TIMES|Newswire|Business Wire|アットプレス|openPR|MarketBeat|marketscreener|simplywall|TipRanks|Defense World|Stock Titan|株探|みんかぶ|shares (sold|bought|acquired) by|price target|適時開示|law firm|shareholder alert|class action|Kalkine|StockTitan|TradingView|TIKR|MarketWatch|Stock Quote|SEC Filing|Globe and Mail|EnergyNow|gas price|Range Resource|Apollo (Micro|Hospital|Tyres|Pharmac)|Apollo’s C&F|scanx|BigGo|Investing\.com|とれまが|kabu|Yahoo!ファイナンス|ｄメニュー", re.I)
+DROP = re.compile(r"PR ?TIMES|Newswire|Business Wire|アットプレス|openPR|MarketBeat|marketscreener|simplywall|TipRanks|Defense World|Stock Titan|株探|みんかぶ|shares (sold|bought|acquired) by|price target|適時開示|law firm|shareholder alert|class action|Kalkine|StockTitan|TradingView|TIKR|MarketWatch|Seeking Alpha|Zacks|GuruFocus|Invezz|Buy, Hold or Sell|Stock Quote|SEC Filing|Globe and Mail|EnergyNow|gas price|Range Resource|Apollo (Micro|Hospital|Tyres|Pharmac)|Apollo’s C&F|scanx|BigGo|Investing\.com|とれまが|kabu|Yahoo!ファイナンス|ｄメニュー", re.I)
 DEAL = re.compile(r"acqui|buyout|buy-out|takeover|take.?private|stake|merger|M&A|private equity|\bPE\b|\bIPO|\bbid\b|\bbuy(s|ing)?\b|\bsell(s|ing)?\b|\bsale\b|\bdeal|\boffer|invest(s|ment) in|買収|売却|TOB|ＴＯＢ|MBO|ＭＢＯ|出資|公開買|非公開化|非上場|再上場|子会社化|投資ファンド|買収ファンド|PE業界|譲渡|株主", re.I)
 HOT = re.compile(r"hotel|resort|hospitality|lodging|leisure|touris|travel|airline|cruise|theme park|ホテル|旅館|宿泊|観光|旅行|リゾート|温泉|航空|テーマパーク", re.I)
 NAV = re.compile(r"^(read more|learn more|view|more|see all|続きを読む|詳しく|一覧|もっと見る|pdf|download|next|previous)\b.{0,12}$", re.I)
@@ -168,13 +170,13 @@ def site(row, cut):
 def news(days):
     out, log = [], []
     for i, (q, loc) in enumerate(NEWS):
-        if i: time.sleep(8)   # 続けて引くと 429（回数の制限）になる。出たら引き直さない
+        if i: time.sleep(8)   # 1つの検索に名前を入れすぎると when:（日数）が効かなくなるので、増やすときは検索を分ける。続けて引くと 429（回数の制限）になる。出たら引き直さない
         s, code = curl("https://news.google.com/rss/search?q=%s&%s" % (U.quote(q + " when:%dd" % days), loc))
         its = rss(s)
         log.append("%s %d件 %s" % (code, len(its), q[:40]))
         for d, t, u, src in its:
             if src and t.endswith(" - " + src): t = t[:-len(src) - 3]
-            if d and DEAL.search(t) and not DROP.search(src + " " + t): out.append((d, src, t))
+            if d and d >= TODAY - datetime.timedelta(days=days + 1) and DEAL.search(t) and not DROP.search(src + " " + t): out.append((d, src, t))
     seen, uniq = set(), []
     for x in sorted(out, key=lambda x: (not MAJOR.search(x[1]), -x[0].toordinal())):
         k = re.sub(r"\W", "", x[2].lower())[:22]
