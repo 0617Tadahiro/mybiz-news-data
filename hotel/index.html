@@ -553,6 +553,16 @@ function addEnglish(a){
   const sw=document.createElement("div"); sw.className="langsw"; sw.innerHTML='<span class="seg"><button data-l="ja" class="on">日本語</button><button data-l="en">English</button></span>';
   document.querySelector(".dhead").appendChild(sw); dc.insertBefore(ja, act); dc.insertBefore(en, act);
   const closePop=wpClose;
+  /* 写真・図・動画は1組だけ作り、見ているほうの言語へ移す（2026-12-31。英語にすると写真が消えていた）。
+     見出しは日本語と英語で同じ数なので、本文の中のものは同じ番号の見出しの章の終わりに置く。冒頭の写真は英語の題の下 */
+  const jb=ja.querySelector(".body"), eb=en.querySelector(".enbody"), pics=[];
+  if(jb&&eb){ let sec=0;
+    for(const n of ja.children){ if(n===jb) break; if(n.matches("figure,.credit,.plink")) pics.push({n,sec:-1}); }
+    for(const n of jb.querySelectorAll("h2,figure")){ if(n.tagName==="H2") sec++; else pics.push({n,sec}); }
+    pics.forEach(p=>{ p.at=document.createComment(""); p.n.before(p.at); }); }
+  const movePics=isEn=>{ if(!pics.length) return; if(!isEn){ pics.forEach(p=>p.at.after(p.n)); return; }
+    const hs=[...eb.querySelectorAll("h2")]; let top=en.querySelector(".enmeta");
+    pics.forEach(p=>{ if(p.sec<0){ top.after(p.n); top=p.n; } else if(hs[p.sec]) hs[p.sec].before(p.n); else eb.append(p.n); }); };
   /* 切り替えても読んでいた場所のまま：見出し・補足・用語の箱は日本語と英語で同じ数・同じ順なので、
      画面の上端がどの区切りの何割まで来ているかを、もう片方の同じ区切りの同じ割合に移す */
   const det=document.getElementById("detail");
@@ -565,7 +575,7 @@ function addEnglish(a){
     const from=isEn?ja:en, to=isEn?en:ja, fb=isEn?".body":".enbody", tb=isEn?".enbody":".body";
     const off=(document.querySelector(".dhead")||{offsetHeight:0}).offsetHeight+8, ref=det.scrollTop+off;
     const m1=marks(from,fb);
-    sw.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); ja.hidden=isEn; en.hidden=!isEn; closePop(); if(isEn) wpWrap(en);
+    sw.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); ja.hidden=isEn; en.hidden=!isEn; closePop(); if(isEn) wpWrap(en); movePics(isEn);
     const m2=marks(to,tb); if(!m1||!m2) return;
     let target;
     if(ref>=m1.end) target=m2.end+(ref-m1.end);
