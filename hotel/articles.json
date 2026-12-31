@@ -164,6 +164,26 @@
      "section": "",
      "kind": "引用",
      "render": false
+    },
+    {
+     "img": "https://symphony.cdn.tambourine.com/lotte-new-york-palace-redesign/media/lottenewyorkpalace-happenings-cathedral-635001c0b3f26.jpg",
+     "page": "https://www.lottenypalace.com/",
+     "site": "Lotte New York Palace 公式サイト",
+     "credit": "Lotte New York Palace",
+     "caption": "ホテルの向かいに立つセント・パトリック大聖堂",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://symphony.cdn.tambourine.com/lotte-new-york-palace-redesign/media/lottenewyorkpalace-homepage-newvillard-62acf4165e021.jpg",
+     "page": "https://www.lottenypalace.com/",
+     "site": "Lotte New York Palace 公式サイト",
+     "credit": "Lotte New York Palace",
+     "caption": "Villard Housesの中の宴会場",
+     "section": "仕組みと数字",
+     "kind": "引用",
+     "render": false
     }
    ],
    "photo_link": {
@@ -304,7 +324,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://visitghana.com/wp-content/uploads/2026/03/IMG_0267-scaled_11zon.webp",
+     "page": "https://visitghana.com/",
+     "site": "Visit Ghana 公式サイト",
+     "credit": "",
+     "caption": "ホテルのある首都アクラの独立広場（Black Star Square）",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -547,7 +578,28 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.swedavia.com/cdn-cgi/image/f=auto,trim=60;0;75;0,w=1140,sharpen=1/AdaptiveImages/papirfly/11460073/exterior-terminal-5-arlanda-airport.jpg?stamp=95db4779d2e4cc350bfc47bcdb0c8ae19c75d083",
+     "page": "https://www.swedavia.com/arlanda/",
+     "site": "Swedavia 公式サイト",
+     "credit": "Swedavia",
+     "caption": "犬と飼い主を受け入れるストックホルムのArlanda空港",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.munich-airport.com/_b/0000000000000044807625bb6af32223/tower-flughafen.jpg?t=eyJoZWlnaHQiOjgwMCwid2lkdGgiOjE0MDAsInF1YWxpdHkiOjc1fQ==--10cc77c47a7474cc6d92316be562f49e0d955ef7",
+     "page": "https://www.munich-airport.com/",
+     "site": "ミュンヘン空港 公式サイト",
+     "credit": "Flughafen München GmbH",
+     "caption": "犬連れの駐車を12時間無料にするミュンヘン空港",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -617,7 +669,28 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.narita-airport.jp/_next/image/?url=%2Fcompany%2Fimages%2Ftop%2Frecruit.webp&w=3840&q=75",
+     "page": "https://www.narita-airport.jp/ja/company/",
+     "site": "成田国際空港会社 公式サイト",
+     "credit": "NAA",
+     "caption": "空から見た成田空港",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/ykovn83KfYzUt365sCyjUn/width=3840",
+     "page": "https://www.narita-airport.jp/ja/company/",
+     "site": "成田国際空港会社 公式サイト",
+     "credit": "NAA",
+     "caption": "夜の成田空港第1ターミナル",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -694,7 +767,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.holland.com/upload_mm/a/6/7/84397_fullimage_utrecht%20stationsplein%20%C2%A9%20merel%20tuk.jpg",
+     "page": "https://www.holland.com/global/tourism/destinations/utrecht.htm",
+     "site": "オランダ政府観光局 公式サイト",
+     "credit": "Merel Tuk",
+     "caption": "本社のあるユトレヒトの駅前広場",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -836,7 +920,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.visitstratforduponavon.co.uk/storage/files/shares/shakespeares-birthplace.jpg",
+     "page": "https://www.visitstratforduponavon.co.uk/",
+     "site": "Visit Stratford-upon-Avon 公式サイト",
+     "credit": "Visit Stratford-upon-Avon",
+     "caption": "ホテルの近くの町に残るシェイクスピアの生家",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1151,7 +1246,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://news.delta.com/sites/default/files/styles/frontpage_poster/public/2024-04/vc2019043vp_hill_dtw_ramp_0578_r.jpg.webp?itok=C0A4ja6M",
+     "page": "https://news.delta.com/",
+     "site": "Delta News Hub",
+     "credit": "Delta Air Lines",
+     "caption": "Delta Air Linesの機体",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1236,7 +1342,18 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://tourism.euskadi.eus/images/home/webtur00-bg-home-desktop.webp",
+     "page": "https://tourism.euskadi.eus/en/",
+     "site": "バスク州観光局 公式サイト",
+     "credit": "",
+     "caption": "宿泊税が始まるバスク州の港町",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
@@ -1306,7 +1423,28 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://www.happo-one.jp/wp2019/wp-content/uploads/2026/12/DJI_20261223082353_0032_D_MAVIC-1800x1200.jpg",
+     "page": "https://www.happo-one.jp/",
+     "site": "白馬八方尾根スキー場 公式サイト",
+     "credit": "白馬八方尾根スキー場",
+     "caption": "日本スキー場開発が手がける白馬八方尾根のゲレンデ",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    },
+    {
+     "img": "https://www.happo-one.jp/wp2019/wp-content/uploads/2026/01/happoone_topvisual_16x9_notext_1-1800x1013.jpg",
+     "page": "https://www.happo-one.jp/",
+     "site": "白馬八方尾根スキー場 公式サイト",
+     "credit": "白馬八方尾根スキー場",
+     "caption": "白馬八方尾根で滑るスキー客",
+     "section": "背景",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
