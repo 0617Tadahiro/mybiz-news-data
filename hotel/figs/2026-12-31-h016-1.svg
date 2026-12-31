@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="320" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">ビルバオの宿泊税（1人1泊）</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">民泊</text>
+<rect x="20" y="100" width="445.0" height="34" rx="4" fill="#c08a1e"/>
+<text x="475" y="125" font-size="22" font-weight="700" fill="#c08a1e">6.5ユーロ</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">5つ星ホテル</text>
+<rect x="20" y="182" width="342.3" height="34" rx="4" fill="#2b4a6f"/>
+<text x="372" y="207" font-size="22" font-weight="700" fill="#1d2b3a">5ユーロ</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">4つ星ホテル</text>
+<rect x="20" y="264" width="273.8" height="34" rx="4" fill="#2b4a6f"/>
+<text x="304" y="289" font-size="22" font-weight="700" fill="#1d2b3a">4ユーロ</text>
+</svg>

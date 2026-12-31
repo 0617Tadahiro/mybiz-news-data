@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 418" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="418" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Three ways hotels charge for New Year&#x27;s Eve</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">with dogs</text>
+<rect x="20" y="102" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="102" width="12.0" height="78" rx="4" fill="#2b4a6f"/>
+<text x="50" y="136" font-size="22" font-weight="700" fill="#1d2b3a">Sell the room and event together</text>
+<text x="50" y="162" font-size="20" fill="#5b6470">IntercityHotel in Berlin: from 399 euros</text>
+<rect x="20" y="194" width="560.0" height="104" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="194" width="12.0" height="104" rx="4" fill="#2b4a6f"/>
+<text x="50" y="228" font-size="22" font-weight="700" fill="#1d2b3a">Add only a cleaning fee</text>
+<text x="50" y="254" font-size="20" fill="#5b6470">Holiday Inn Express in Bremen: 25 euros per</text>
+<text x="50" y="280" font-size="20" fill="#5b6470">dog</text>
+<rect x="20" y="312" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="312" width="12.0" height="78" rx="4" fill="#2b4a6f"/>
+<text x="50" y="346" font-size="22" font-weight="700" fill="#1d2b3a">Let dogs join the dinner</text>
+<text x="50" y="372" font-size="20" fill="#5b6470">Hilton Munich Airport: 249 euros per person</text>
+</svg>

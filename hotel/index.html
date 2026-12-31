@@ -162,6 +162,7 @@
   .langsw button{border:0;background:#fff;color:var(--navy,#1f3a5f);font:700 13px/1 inherit;font-family:inherit;padding:7px 14px;cursor:pointer}
   .langsw button.on{background:var(--navy,#1f3a5f);color:#fff}
   .enview{position:relative}
+  .le,.enview .lj{display:none!important} .enview .le{display:inline!important} .enview img.le{display:block!important}
   .enview .entitle{font:700 24px/1.4 Georgia,"Times New Roman",serif;color:#222;margin:18px 0 8px}
   .enview .enmeta{font-size:12.5px;color:#777;margin:0 0 16px}
   .enview .enbody h2{position:relative;font:700 18px/1.5 Georgia,serif;color:#333;padding-left:14px;margin:1.6em 0 .7em}
@@ -374,11 +375,13 @@ async function activateEmbeds(){
 window.playYT=playYT;
 
 /* ====== 公式サイトの写真（引用・プレス素材）：本文の該当章に、出典付き・切り抜きなしで表示 ====== */
+/* 写真の説明・図は日本語と英語の2組を入れておき、見ているほうの言語だけを出す（.lj / .le） */
+function bi(ja,en){ return en ? `<span class="lj">${esc(ja||"")}</span><span class="le">${esc(en)}</span>` : esc(ja||""); }
 function quoteFigure(q, hero){
   if(!q || !/^https:\/\//.test(q.img||"") || !/^https?:\/\//.test(q.page||"")) return "";
   const kind = q.kind==="プレス素材" ? "プレス素材" : "引用";
   const isRender = q.render===true;
-  return `<figure class="qfig${hero?' qhero':''}">${isRender?'<span class="qbadge">完成予想図</span>':''}<img src="${esc(q.img)}" alt="${esc(q.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${q.caption?`<span class="qcap">${esc(q.caption)}</span>`:""}<span class="qsrc">${isRender?'<span class="qkind qrender">完成予想図・イメージ</span>':''}<span class="qkind">${kind}</span>出典：<a href="${esc(q.page)}" target="_blank" rel="noopener">${esc(q.site||q.page)}</a>${q.credit?`（撮影・提供：${esc(q.credit)}）`:""}</span></figcaption></figure>`;
+  return `<figure class="qfig${hero?' qhero':''}">${isRender?'<span class="qbadge">完成予想図</span>':''}<img src="${esc(q.img)}" alt="${esc(q.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${q.caption?`<span class="qcap">${bi(q.caption,q.caption_en)}</span>`:""}<span class="qsrc">${isRender?'<span class="qkind qrender">完成予想図・イメージ</span>':''}<span class="qkind">${kind}</span>出典：<a href="${esc(q.page)}" target="_blank" rel="noopener">${esc(q.site||q.page)}</a>${q.credit?`（撮影・提供：${esc(q.credit)}）`:""}</span></figcaption></figure>`;
 }
 function withQuotes(html, a){
   const hq = heroQuote(a);
@@ -400,7 +403,9 @@ function graphFigure(g){
   if(!g || !/^figs\/[A-Za-z0-9_.-]+\.svg$/.test(g.src||"")) return "";
   // 図に会社のロゴを添えたときは、どの会社のロゴをどこから取ったかを出典に並べる（例：ロゴ：〇〇（公式サイト））
   const logos = (Array.isArray(g.logos)?g.logos:[]).filter(x=>x&&x.name).map(x=>esc(x.name)+(x.from?`（${esc(x.from)}）`:"")).join("、");
-  return `<figure class="gfig"><img src="${esc(g.src)}" alt="${esc(g.caption||'')}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${g.caption?`<span class="qcap">${esc(g.caption)}</span>`:""}<span class="gsrc"><span class="gkind">図</span>出典：${esc(g.source||"")}をもとに作成${logos?`。ロゴ：${logos}`:""}</span></figcaption></figure>`;
+  const enOk = /^figs\/[A-Za-z0-9_.-]+\.svg$/.test(g.src_en||"");
+  const im = (src,cap,cls)=>`<img${cls?` class="${cls}"`:""} src="${esc(src)}" alt="${esc(cap||'')}" loading="lazy" onerror="this.closest('figure').remove()">`;
+  return `<figure class="gfig">${enOk ? im(g.src,g.caption,"lj")+im(g.src_en,g.caption_en||g.caption,"le") : im(g.src,g.caption)}<figcaption>${g.caption?`<span class="qcap">${bi(g.caption,g.caption_en)}</span>`:""}<span class="gsrc"><span class="gkind">${bi("図",enOk?"Chart":"")}</span>${g.source?`出典：${esc(g.source)}をもとに作成`:bi("記事の出典をもとに作成",enOk?"Made from the sources of this article":"")}${logos?`。ロゴ：${logos}`:""}</span></figcaption></figure>`;
 }
 function withFigures(html, a){
   const gs = Array.isArray(a.figures) ? a.figures : [];
@@ -558,11 +563,12 @@ function addEnglish(a){
   const jb=ja.querySelector(".body"), eb=en.querySelector(".enbody"), pics=[];
   if(jb&&eb){ let sec=0;
     for(const n of ja.children){ if(n===jb) break; if(n.matches("figure,.credit,.plink")) pics.push({n,sec:-1}); }
+    const so=ja.querySelector(".sources"); if(so) pics.push({n:so,sec:999});
     for(const n of jb.querySelectorAll("h2,figure")){ if(n.tagName==="H2") sec++; else pics.push({n,sec}); }
     pics.forEach(p=>{ p.at=document.createComment(""); p.n.before(p.at); }); }
   const movePics=isEn=>{ if(!pics.length) return; if(!isEn){ pics.forEach(p=>p.at.after(p.n)); return; }
     const hs=[...eb.querySelectorAll("h2")]; let top=en.querySelector(".enmeta");
-    pics.forEach(p=>{ if(p.sec<0){ top.after(p.n); top=p.n; } else if(hs[p.sec]) hs[p.sec].before(p.n); else eb.append(p.n); }); };
+    pics.forEach(p=>{ if(p.sec<0){ top.after(p.n); top=p.n; } else if(p.sec===999) eb.after(p.n); else if(hs[p.sec]) hs[p.sec].before(p.n); else eb.append(p.n); }); };
   /* 切り替えても読んでいた場所のまま：見出し・補足・用語の箱は日本語と英語で同じ数・同じ順なので、
      画面の上端がどの区切りの何割まで来ているかを、もう片方の同じ区切りの同じ割合に移す */
   const det=document.getElementById("detail");

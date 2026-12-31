@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 238" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="238" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Daily limit on cars in Ibiza in summer</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">2025</text>
+<rect x="20" y="100" width="412.0" height="34" rx="4" fill="#2b4a6f"/>
+<text x="442" y="125" font-size="22" font-weight="700" fill="#1d2b3a">20,168 cars</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">2026</text>
+<rect x="20" y="182" width="360.9" height="34" rx="4" fill="#c08a1e"/>
+<text x="391" y="207" font-size="22" font-weight="700" fill="#c08a1e">17,668 cars</text>
+</svg>

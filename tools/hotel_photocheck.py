@@ -14,7 +14,7 @@ def main(fn):
     for a in d["articles"]:
         keep = []
         for p in a.get("quote_photos", []):
-            r = subprocess.run(["curl", "-sI", "-L", "-m", "30", "-A", UA, "-e", "https://0617tadahiro.github.io/", p["img"]], capture_output=True, text=True).stdout
+            r = subprocess.run(["curl", "-s", "-L", "-o", "/dev/null", "-D", "-", "-m", "40", "-A", UA, "-e", "https://0617tadahiro.github.io/", p["img"]], capture_output=True, text=True).stdout
             codes = [l.split()[1] for l in r.splitlines() if l.startswith("HTTP/") and len(l.split()) > 1]
             ct = [l.split(":", 1)[1].strip() for l in r.splitlines() if l.lower().startswith("content-type:")]
             ok = bool(codes) and codes[-1] == "200" and bool(ct) and ct[-1].startswith("image/")

@@ -79,7 +79,10 @@ def check(o, prev):
     if o["source_url"] in prev: p.append("主要出典が過去版と重複")
     for x in o["quote_photos"]:
         if x.get("render") and "完成予想図" not in x.get("caption", ""): p.append("render の caption に「完成予想図」が無い")
-    if len(o.get("figures") or []) > 1: p.append("図は1枚まで")
+    if len(o.get("figures") or []) > 2: p.append("図は2枚まで")
+    if not o.get("figures") and not any(x.get("section") for x in o["quote_photos"][1:]): p.append("文中に画像がない（tools/fig_make.py で図を1枚作るか、2枚目の写真を section つきで入れる）")
+    for x in o["quote_photos"]:
+        if not x.get("caption_en"): p.append("写真に caption_en がない: " + x.get("caption", ""))
     p += ["English 版: " + x for x in en_check.check_en(o)]
     return p
 
@@ -154,6 +157,11 @@ def main(argv):
             os.makedirs(os.path.join(ROOT, "hotel", "figs"), exist_ok=True)
             shutil.copyfile(src, os.path.join(ROOT, "hotel", new))
             fg["src"] = new
+            pe = os.path.join(work, fg.get("src_en") or "-")
+            if not os.path.exists(pe) or not fg.get("caption_en"):
+                print("PROB %s 英語の図（src_en）か caption_en がない" % o["id"]); bad = 1
+            else:
+                fg["src_en"] = new[:-4] + "-en.svg"; shutil.copyfile(pe, os.path.join(ROOT, "hotel", fg["src_en"]))
     if len(imgs) != len(set(imgs)): print("PROB 写真の img が重複"); bad = 1
     if len(meds) != len(set(meds)): print("PROB media の url が重複"); bad = 1
     print("合計 %d本" % len(arts))

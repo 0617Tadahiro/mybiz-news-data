@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 334" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="334" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">AIに頼んで宿を取る流れ</text>
+<rect x="20" y="70" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="96" r="18" fill="#2b4a6f"/>
+<text x="54" y="104" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="104" font-size="22" font-weight="700" fill="#1d2b3a">利用者が文字のメッセージで頼む</text>
+<path d="M300 127 V151" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="156" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="182" r="18" fill="#2b4a6f"/>
+<text x="54" y="190" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="190" font-size="22" font-weight="700" fill="#1d2b3a">InstinctのAIが宿を探す</text>
+<path d="M300 213 V237" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="242" width="560.0" height="78" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="281" r="18" fill="#c08a1e"/>
+<text x="54" y="289" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="276" font-size="22" font-weight="700" fill="#1d2b3a">前払いの部屋は、会話の中で払って終わる</text>
+<text x="88" y="302" font-size="20" fill="#5b6470">後払いの部屋は、Booking.comで自分で仕上げる</text>
+</svg>

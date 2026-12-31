@@ -52,3 +52,6 @@ def main(path):
 
 if __name__ == "__main__":
     main(sys.argv[1])
+    # 記事の図も一緒に公開されるように、図のフォルダを commit の対象に入れておく（2026-12-31から）
+    figs = os.path.join(os.path.dirname(sys.argv[1]), "figs")
+    if os.path.isdir(figs): os.system("git add -- %s" % figs)

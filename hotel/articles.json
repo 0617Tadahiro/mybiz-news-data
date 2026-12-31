@@ -74,12 +74,34 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://content.presspage.com/uploads/1911/a2fd3011-de50-4303-b4dd-9b7c121dfbc0/800_cc-daaaircraft2026.jpg?10000",
+     "page": "https://news.miami-airport.com/",
+     "site": "マイアミ国際空港 公式ニュースルーム",
+     "credit": "",
+     "caption": "キューバへの便が多いマイアミ国際空港",
+     "caption_en": "Miami International Airport, which has many flights to Cuba",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h001-1.svg",
+     "src_en": "figs/2026-12-31-h001-1-en.svg",
+     "caption": "規制が緩んだ後も、多くの便が飛ばなかった",
+     "caption_en": "Many flights were still cancelled after the rules eased",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "続報",
    "prev": {
@@ -163,7 +185,8 @@
      "caption": "19世紀の邸宅Villard Housesと、その後ろに立つホテルの高層棟",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "The 19th-century Villard Houses, with the hotel tower behind them"
     },
     {
      "img": "https://symphony.cdn.tambourine.com/lotte-new-york-palace-redesign/media/lottenewyorkpalace-happenings-cathedral-635001c0b3f26.jpg",
@@ -173,7 +196,8 @@
      "caption": "ホテルの向かいに立つセント・パトリック大聖堂",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "St. Patrick's Cathedral, across from the hotel"
     },
     {
      "img": "https://symphony.cdn.tambourine.com/lotte-new-york-palace-redesign/media/lottenewyorkpalace-homepage-newvillard-62acf4165e021.jpg",
@@ -183,14 +207,25 @@
      "caption": "Villard Housesの中の宴会場",
      "section": "仕組みと数字",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "An event room inside the Villard Houses"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h002-1.svg",
+     "src_en": "figs/2026-12-31-h002-1-en.svg",
+     "caption": "建物と土地の値段",
+     "caption_en": "Prices of the building and the land",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -252,7 +287,17 @@
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h003-1.svg",
+     "src_en": "figs/2026-12-31-h003-1-en.svg",
+     "caption": "日本に着くまでの3段階",
+     "caption_en": "Three steps before entering Japan",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -333,14 +378,25 @@
      "caption": "ホテルのある首都アクラの独立広場（Black Star Square）",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Black Star Square in Accra, the city where the hotel stands"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h004-1.svg",
+     "src_en": "figs/2026-12-31-h004-1-en.svg",
+     "caption": "Cola Holdingsの説明にもとづく関係",
+     "caption_en": "The links, as Cola Holdings explains them",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -416,12 +472,34 @@
     "url": "",
     "owner": ""
    },
-   "quote_photos": [],
+   "quote_photos": [
+    {
+     "img": "https://mypenang.gov.my/uploads/homepage/1773381556_heritage-zone.jpg",
+     "page": "https://mypenang.gov.my/",
+     "site": "ペナン州 公式観光サイト",
+     "credit": "",
+     "caption": "マレーシアの観光地、ペナンの街",
+     "caption_en": "A street in Penang, a popular place for tourists in Malaysia",
+     "section": "",
+     "kind": "引用",
+     "render": false
+    }
+   ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h005-1.svg",
+     "src_en": "figs/2026-12-31-h005-1-en.svg",
+     "caption": "2024年の実績と、2026年9月までの人数、政府の目標",
+     "caption_en": "2024, the first nine months of 2026, and the goal",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -499,14 +577,25 @@
      "caption": "「パノラマゲレンデ」からの眺め",
      "section": "何が起きたか",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "The view from the \"Panorama\" slope"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h006-1.svg",
+     "src_en": "figs/2026-12-31-h006-1-en.svg",
+     "caption": "会社の見込みと実際の人数",
+     "caption_en": "The company's forecast and the real number",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -587,7 +676,8 @@
      "caption": "犬と飼い主を受け入れるストックホルムのArlanda空港",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Arlanda Airport in Stockholm, which opens its doors to dogs and owners"
     },
     {
      "img": "https://www.munich-airport.com/_b/0000000000000044807625bb6af32223/tower-flughafen.jpg?t=eyJoZWlnaHQiOjgwMCwid2lkdGgiOjE0MDAsInF1YWxpdHkiOjc1fQ==--10cc77c47a7474cc6d92316be562f49e0d955ef7",
@@ -597,14 +687,25 @@
      "caption": "犬連れの駐車を12時間無料にするミュンヘン空港",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Munich Airport, which offers 12 hours of free parking to people with dogs"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h007-1.svg",
+     "src_en": "figs/2026-12-31-h007-1-en.svg",
+     "caption": "空港の周りのホテルの例",
+     "caption_en": "Examples from hotels near airports",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -678,7 +779,8 @@
      "caption": "空から見た成田空港",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Narita Airport from the air"
     },
     {
      "img": "https://narita.imagewave.pictures/DNZHjeZjZYdJQ71Q5yDg7Q/ykovn83KfYzUt365sCyjUn/width=3840",
@@ -688,14 +790,25 @@
      "caption": "夜の成田空港第1ターミナル",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Narita Airport Terminal 1 at night"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h008-1.svg",
+     "src_en": "figs/2026-12-31-h008-1-en.svg",
+     "caption": "施設使用料、保安の料金、出国税の合計。羽田は今の料金のままの場合",
+     "caption_en": "Airport fee, security fee and departure tax. Haneda is at the current rate",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -776,14 +889,25 @@
      "caption": "本社のあるユトレヒトの駅前広場",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "The station square in Utrecht, where the company is based"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h009-1.svg",
+     "src_en": "figs/2026-12-31-h009-1-en.svg",
+     "caption": "カードの番号がなくてもできる詐欺",
+     "caption_en": "A trick that needs no card number",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -860,7 +984,17 @@
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h010-1.svg",
+     "src_en": "figs/2026-12-31-h010-1-en.svg",
+     "caption": "載せた役に立つ口コミと、止めたか消した口コミ（本紙計算）",
+     "caption_en": "Helpful reviews and reviews blocked or removed (our calculation)",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -929,14 +1063,25 @@
      "caption": "ホテルの近くの町に残るシェイクスピアの生家",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Shakespeare's birthplace, in the town near the hotel"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h011-1.svg",
+     "src_en": "figs/2026-12-31-h011-1-en.svg",
+     "caption": "ほとんどがグループの中の借り（本紙計算）",
+     "caption_en": "Almost all of it is owed inside the group (our calculation)",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -1010,7 +1155,8 @@
      "caption": "「ときわの宿 浜とく」の外観",
      "section": "何が起きたか",
      "kind": "プレス素材",
-     "render": false
+     "render": false,
+     "caption_en": "Outside Tokiwa no Yado Hamatoku"
     },
     {
      "img": "https://prcdn.freetls.fastly.net/release_image/18649/351/18649-351-06f960d9a308de5839af102223cf926d-3150x2100.jpg",
@@ -1020,14 +1166,25 @@
      "caption": "本館3階の浴場「湯めみの庭」",
      "section": "仕組みと数字",
      "kind": "プレス素材",
-     "render": false
+     "render": false,
+     "caption_en": "\"Yumemi no Niwa,\" a bath on the third floor of the main building"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h012-1.svg",
+     "src_en": "figs/2026-12-31-h012-1-en.svg",
+     "caption": "浜とくをめぐる関係。契約の形は公表されていない",
+     "caption_en": "The links around Hamatoku. The contract type is not public",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -1100,7 +1257,17 @@
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h013-1.svg",
+     "src_en": "figs/2026-12-31-h013-1-en.svg",
+     "caption": "前払いの部屋と後払いの部屋で、最後が分かれる",
+     "caption_en": "The last step differs for prepaid and pay-later rooms",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -1170,7 +1337,17 @@
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h014-1.svg",
+     "src_en": "figs/2026-12-31-h014-1-en.svg",
+     "caption": "補助の枠による違い（本紙計算）",
+     "caption_en": "How the two aid programs differ (our calculation)",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": false,
    "story": "経緯あり",
    "en": {
@@ -1255,14 +1432,25 @@
      "caption": "Delta Air Linesの機体",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "A Delta Air Lines plane"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h015-1.svg",
+     "src_en": "figs/2026-12-31-h015-1-en.svg",
+     "caption": "2025年の座席利用率",
+     "caption_en": "Share of seats filled in 2025",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -1351,14 +1539,25 @@
      "caption": "宿泊税が始まるバスク州の港町",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "A harbor town in the Basque Country, where the tax begins"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h016-1.svg",
+     "src_en": "figs/2026-12-31-h016-1-en.svg",
+     "caption": "民泊が5つ星ホテルより高い",
+     "caption_en": "Short-term rentals pay more than five-star hotels",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -1432,7 +1631,8 @@
      "caption": "日本スキー場開発が手がける白馬八方尾根のゲレンデ",
      "section": "",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Slopes at Hakuba Happo-one, run by Nippon Ski Resort Development"
     },
     {
      "img": "https://www.happo-one.jp/wp2019/wp-content/uploads/2026/01/happoone_topvisual_16x9_notext_1-1800x1013.jpg",
@@ -1442,14 +1642,25 @@
      "caption": "白馬八方尾根で滑るスキー客",
      "section": "背景",
      "kind": "引用",
-     "render": false
+     "render": false,
+     "caption_en": "Skiers at Hakuba Happo-one"
     }
    ],
    "photo_link": {
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h017-1.svg",
+     "src_en": "figs/2026-12-31-h017-1-en.svg",
+     "caption": "20%の株の売り買い",
+     "caption_en": "The sale of the 20% stake",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {
@@ -1542,7 +1753,17 @@
     "url": "",
     "site": ""
    },
-   "figures": [],
+   "figures": [
+    {
+     "src": "figs/2026-12-31-h018-1.svg",
+     "src_en": "figs/2026-12-31-h018-1-en.svg",
+     "caption": "先に始めたイビサ島の例",
+     "caption_en": "Ibiza started before the other islands",
+     "source": "",
+     "section": "仕組みと数字",
+     "logos": []
+    }
+   ],
    "trend": true,
    "story": "経緯あり",
    "en": {

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 402" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="402" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">日本から出国するときの負担（大人）</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">関西空港 第1ターミナル</text>
+<rect x="20" y="100" width="462.6" height="34" rx="4" fill="#2b4a6f"/>
+<text x="493" y="125" font-size="22" font-weight="700" fill="#1d2b3a">7,000円</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">成田空港 第1・第2</text>
+<rect x="20" y="182" width="449.4" height="34" rx="4" fill="#c08a1e"/>
+<text x="479" y="207" font-size="22" font-weight="700" fill="#c08a1e">6,800円</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">羽田空港 国際線</text>
+<rect x="20" y="264" width="393.2" height="34" rx="4" fill="#2b4a6f"/>
+<text x="423" y="289" font-size="22" font-weight="700" fill="#1d2b3a">5,950円</text>
+<text x="20" y="336" font-size="20" fill="#1d2b3a">成田空港 第3（LCC）</text>
+<rect x="20" y="346" width="358.8" height="34" rx="4" fill="#2b4a6f"/>
+<text x="389" y="371" font-size="22" font-weight="700" fill="#1d2b3a">5,430円</text>
+</svg>
