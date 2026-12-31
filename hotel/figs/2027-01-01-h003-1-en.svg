@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 590" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="590" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">What each side says</text>
+<rect x="20" y="70" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="70" width="12.0" height="106" rx="4" fill="#2b4a6f"/>
+<text x="50" y="104" font-size="22" font-weight="700" fill="#1d2b3a">U.S.: Guards members and families were</text>
+<text x="50" y="132" font-size="22" font-weight="700" fill="#1d2b3a">stranded</text>
+<text x="50" y="158" font-size="20" fill="#5b6470">No passenger list has been published</text>
+<rect x="20" y="190" width="560.0" height="132" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="190" width="12.0" height="132" rx="4" fill="#2b4a6f"/>
+<text x="50" y="224" font-size="22" font-weight="700" fill="#1d2b3a">Iran: Innocent travelers were used for</text>
+<text x="50" y="252" font-size="22" font-weight="700" fill="#1d2b3a">politics</text>
+<text x="50" y="278" font-size="20" fill="#5b6470">Says early approval was withdrawn at the</text>
+<text x="50" y="304" font-size="20" fill="#5b6470">last minute</text>
+<rect x="20" y="336" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="336" width="12.0" height="106" rx="4" fill="#2b4a6f"/>
+<text x="50" y="370" font-size="22" font-weight="700" fill="#1d2b3a">Thailand: Safety and the risk of</text>
+<text x="50" y="398" font-size="22" font-weight="700" fill="#1d2b3a">sanctions</text>
+<text x="50" y="424" font-size="20" fill="#5b6470">Says two earlier special flights were enough</text>
+<rect x="20" y="456" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="456" width="12.0" height="106" rx="4" fill="#2b4a6f"/>
+<text x="50" y="490" font-size="22" font-weight="700" fill="#1d2b3a">Airport: 294 booked, about 100 had</text>
+<text x="50" y="518" font-size="22" font-weight="700" fill="#1d2b3a">arrived</text>
+<text x="50" y="544" font-size="20" fill="#5b6470">The flight had not been approved</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 402" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="402" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">旅行会社への委託費は、契約のあとにふくらんだ</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">ロンドン・パリ（2024年5月）最初の契約</text>
+<rect x="20" y="100" width="65.3" height="34" rx="4" fill="#2b4a6f"/>
+<text x="95" y="125" font-size="22" font-weight="700" fill="#1d2b3a">96.8万円</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">同じ視察の最後の額</text>
+<rect x="20" y="182" width="328.1" height="34" rx="4" fill="#c08a1e"/>
+<text x="358" y="207" font-size="22" font-weight="700" fill="#c08a1e">486.4万円</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">ハワイ（2025年1月）最初の契約</text>
+<rect x="20" y="264" width="66.1" height="34" rx="4" fill="#2b4a6f"/>
+<text x="96" y="289" font-size="22" font-weight="700" fill="#1d2b3a">約98万円</text>
+<text x="20" y="336" font-size="20" fill="#1d2b3a">同じ視察の最後の額</text>
+<rect x="20" y="346" width="438.4" height="34" rx="4" fill="#c08a1e"/>
+<text x="468" y="371" font-size="22" font-weight="700" fill="#c08a1e">約650万円</text>
+</svg>

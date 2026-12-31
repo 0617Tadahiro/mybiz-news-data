@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 238" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="238" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">新宿署の管内のぼったくり被害額</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">2025年（1年間）</text>
+<rect x="20" y="100" width="122.0" height="34" rx="4" fill="#2b4a6f"/>
+<text x="152" y="125" font-size="22" font-weight="700" fill="#1d2b3a">約1億4,000万円</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">2026年（1〜11月）</text>
+<rect x="20" y="182" width="383.4" height="34" rx="4" fill="#c08a1e"/>
+<text x="413" y="207" font-size="22" font-weight="700" fill="#c08a1e">約4億4,000万円</text>
+</svg>

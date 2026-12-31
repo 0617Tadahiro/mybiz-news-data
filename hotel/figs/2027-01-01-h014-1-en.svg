@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 434" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="434" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Payments to travel agencies grew after the</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">contracts</text>
+<text x="20" y="122" font-size="20" fill="#1d2b3a">London and Paris (May 2024): first contract</text>
+<rect x="20" y="132" width="47.6" height="34" rx="4" fill="#2b4a6f"/>
+<text x="78" y="157" font-size="22" font-weight="700" fill="#1d2b3a">968,000 yen</text>
+<text x="20" y="204" font-size="20" fill="#1d2b3a">Same trip: final amount</text>
+<rect x="20" y="214" width="239.2" height="34" rx="4" fill="#c08a1e"/>
+<text x="269" y="239" font-size="22" font-weight="700" fill="#c08a1e">4.864 million yen</text>
+<text x="20" y="286" font-size="20" fill="#1d2b3a">Hawaii (January 2025): first contract</text>
+<rect x="20" y="296" width="48.2" height="34" rx="4" fill="#2b4a6f"/>
+<text x="78" y="321" font-size="22" font-weight="700" fill="#1d2b3a">About 980,000 yen</text>
+<text x="20" y="368" font-size="20" fill="#1d2b3a">Same trip: final amount</text>
+<rect x="20" y="378" width="319.6" height="34" rx="4" fill="#c08a1e"/>
+<text x="350" y="403" font-size="22" font-weight="700" fill="#c08a1e">About 6.5 million yen</text>
+</svg>

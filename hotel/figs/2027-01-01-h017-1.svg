@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="320" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">1人2万円の宿泊にかかる税の合計</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">1990年代の前半（消費税3%＋特別地方消費税3%）</text>
+<rect x="20" y="100" width="346.9" height="34" rx="4" fill="#2b4a6f"/>
+<text x="377" y="125" font-size="22" font-weight="700" fill="#1d2b3a">1,200円</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">1997年4月から（5%＋3%）</text>
+<rect x="20" y="182" width="462.6" height="34" rx="4" fill="#c08a1e"/>
+<text x="493" y="207" font-size="22" font-weight="700" fill="#c08a1e">1,600円</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">2000年4月から（消費税5%だけ）</text>
+<rect x="20" y="264" width="289.1" height="34" rx="4" fill="#2b4a6f"/>
+<text x="319" y="289" font-size="22" font-weight="700" fill="#1d2b3a">1,000円</text>
+</svg>

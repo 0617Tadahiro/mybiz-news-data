@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="270" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">The lender took the hotel for less than the</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">debt</text>
+<text x="20" y="122" font-size="20" fill="#1d2b3a">Debt and costs</text>
+<rect x="20" y="132" width="339.4" height="34" rx="4" fill="#2b4a6f"/>
+<text x="369" y="157" font-size="22" font-weight="700" fill="#1d2b3a">About $23.7 million</text>
+<text x="20" y="204" font-size="20" fill="#1d2b3a">Winning price at auction</text>
+<rect x="20" y="214" width="257.9" height="34" rx="4" fill="#c08a1e"/>
+<text x="288" y="239" font-size="22" font-weight="700" fill="#c08a1e">$18.01 million</text>
+</svg>
