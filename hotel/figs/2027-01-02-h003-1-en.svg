@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="406" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Visitors to the Gurez Valley</text>
+<path d="M20 358 H580" stroke="#c9ced6" stroke-width="3"/>
+<polyline points="50,271 217,253 383,124 550,241" fill="none" stroke="#2b4a6f" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="50" cy="271" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="50" y="255" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">40,105</text>
+</g>
+<circle cx="217" cy="253" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="217" y="237" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">48,797</text>
+</g>
+<circle cx="383" cy="124" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="383" y="108" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">111,613</text>
+</g>
+<circle cx="550" cy="241" r="7" fill="#2b4a6f"/>
+<g paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<text x="550" y="225" font-size="20" font-weight="700" fill="#2b4a6f" text-anchor="middle">54,675</text>
+</g>
+<text x="50" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2022</text>
+<text x="217" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2023</text>
+<text x="383" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2024</text>
+<text x="550" y="388" font-size="20" fill="#5b6470" text-anchor="middle">2025</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 386" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="386" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">What changes for the owner</text>
+<rect x="20" y="70" width="560.0" height="104" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="70" width="12.0" height="104" rx="4" fill="#2b4a6f"/>
+<text x="50" y="104" font-size="22" font-weight="700" fill="#1d2b3a">Building work: Permission is needed</text>
+<text x="50" y="130" font-size="20" fill="#5b6470">The owner applies to the cultural agency</text>
+<text x="50" y="156" font-size="20" fill="#5b6470">first</text>
+<rect x="20" y="188" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="188" width="12.0" height="78" rx="4" fill="#2b4a6f"/>
+<text x="50" y="222" font-size="22" font-weight="700" fill="#1d2b3a">Tax: No property or city planning tax</text>
+<text x="50" y="248" font-size="20" fill="#5b6470">This covers the building and its land</text>
+<rect x="20" y="280" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="280" width="12.0" height="78" rx="4" fill="#2b4a6f"/>
+<text x="50" y="314" font-size="22" font-weight="700" fill="#1d2b3a">Business: The hotel can stay open</text>
+<text x="50" y="340" font-size="20" fill="#5b6470">Guests can still sleep there</text>
+</svg>

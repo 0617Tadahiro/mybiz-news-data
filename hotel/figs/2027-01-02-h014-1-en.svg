@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 484" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="484" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">What is known and what is not</text>
+<rect x="20" y="70" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="70" width="12.0" height="78" rx="4" fill="#2b4a6f"/>
+<text x="50" y="104" font-size="22" font-weight="700" fill="#1d2b3a">Three cases are confirmed</text>
+<text x="50" y="130" font-size="20" fill="#5b6470">All had other health conditions, and one died</text>
+<rect x="20" y="162" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="162" width="12.0" height="106" rx="4" fill="#2b4a6f"/>
+<text x="50" y="196" font-size="22" font-weight="700" fill="#1d2b3a">Antibodies were found in one household</text>
+<text x="50" y="224" font-size="22" font-weight="700" fill="#1d2b3a">member</text>
+<text x="50" y="250" font-size="20" fill="#5b6470">No symptoms, and not counted as a case</text>
+<rect x="20" y="282" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="282" width="12.0" height="80" rx="4" fill="#2b4a6f"/>
+<text x="50" y="316" font-size="22" font-weight="700" fill="#1d2b3a">Unknown: where and how they were</text>
+<text x="50" y="344" font-size="22" font-weight="700" fill="#1d2b3a">infected</text>
+<rect x="20" y="376" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="376" width="12.0" height="80" rx="4" fill="#2b4a6f"/>
+<text x="50" y="410" font-size="22" font-weight="700" fill="#1d2b3a">Unknown: whether it spread between</text>
+<text x="50" y="438" font-size="22" font-weight="700" fill="#1d2b3a">people</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 558" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="558" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">同じフロアが325億円で3回動いた</text>
+<rect x="20" y="70" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="96" r="18" fill="#2b4a6f"/>
+<text x="54" y="104" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="104" font-size="22" font-weight="700" fill="#1d2b3a">2020年6月　HISが神谷町に本社を移す</text>
+<path d="M300 127 V151" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="156" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="195" r="18" fill="#2b4a6f"/>
+<text x="54" y="203" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="190" font-size="22" font-weight="700" fill="#1d2b3a">2021年9月　325億円で売り、借りて使う</text>
+<text x="88" y="216" font-size="20" fill="#5b6470">相手は SMFLみらいパートナーズ</text>
+<path d="M300 239 V263" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="268" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="307" r="18" fill="#2b4a6f"/>
+<text x="54" y="315" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="302" font-size="22" font-weight="700" fill="#1d2b3a">2024年10月　325億円で買い戻しを決める</text>
+<text x="88" y="328" font-size="20" fill="#5b6470">業績が回復した</text>
+<path d="M300 351 V375" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="380" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="406" r="18" fill="#2b4a6f"/>
+<text x="54" y="414" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="88" y="414" font-size="22" font-weight="700" fill="#1d2b3a">2026年3月　本社が西新宿へ戻る</text>
+<path d="M300 437 V461" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="466" width="560.0" height="78" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="505" r="18" fill="#c08a1e"/>
+<text x="54" y="513" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="88" y="500" font-size="22" font-weight="700" fill="#1d2b3a">2026年6月　325億円で売却を決める</text>
+<text x="88" y="526" font-size="20" fill="#5b6470">相手は森トラスト</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 394" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="394" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Who gets the 160 yen tax on an 8,000 yen</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">room</text>
+<text x="20" y="122" font-size="20" font-weight="700" fill="#1d2b3a">In the six municipalities</text>
+<rect x="20" y="134" width="334.0" height="44" rx="3" fill="#2b4a6f"/>
+<rect x="356" y="134" width="222.0" height="44" rx="3" fill="#c08a1e"/>
+<rect x="20" y="192" width="20.0" height="20" rx="3" fill="#2b4a6f"/>
+<text x="50" y="209" font-size="20" fill="#1d2b3a">Municipality: 96 yen 60%</text>
+<rect x="20" y="220" width="20.0" height="20" rx="3" fill="#c08a1e"/>
+<text x="50" y="237" font-size="20" fill="#1d2b3a">Prefecture: 64 yen 40%</text>
+<text x="20" y="282" font-size="20" font-weight="700" fill="#1d2b3a">In other places in Okinawa</text>
+<rect x="20" y="294" width="558.0" height="44" rx="3" fill="#2b4a6f"/>
+<rect x="20" y="352" width="20.0" height="20" rx="3" fill="#2b4a6f"/>
+<text x="50" y="369" font-size="20" fill="#1d2b3a">Prefecture: 160 yen 100%</text>
+</svg>

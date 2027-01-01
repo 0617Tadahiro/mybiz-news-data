@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 730" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="730" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">The same floors changed hands three times</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">at 32.5 billion yen</text>
+<rect x="20" y="102" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="142" r="18" fill="#2b4a6f"/>
+<text x="54" y="150" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="136" font-size="22" font-weight="700" fill="#1d2b3a">June 2020: HIS moves its head office to</text>
+<text x="88" y="164" font-size="22" font-weight="700" fill="#1d2b3a">Kamiyacho</text>
+<path d="M300 187 V211" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="216" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="269" r="18" fill="#2b4a6f"/>
+<text x="54" y="277" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="250" font-size="22" font-weight="700" fill="#1d2b3a">September 2021: Sold for 32.5 billion yen</text>
+<text x="88" y="278" font-size="22" font-weight="700" fill="#1d2b3a">and rented back</text>
+<text x="88" y="304" font-size="20" fill="#5b6470">Buyer: SMFL Mirai Partners</text>
+<path d="M300 327 V351" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="356" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="409" r="18" fill="#2b4a6f"/>
+<text x="54" y="417" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="390" font-size="22" font-weight="700" fill="#1d2b3a">October 2024: Decides to buy back for</text>
+<text x="88" y="418" font-size="22" font-weight="700" fill="#1d2b3a">32.5 billion yen</text>
+<text x="88" y="444" font-size="20" fill="#5b6470">Earnings had recovered</text>
+<path d="M300 467 V491" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="496" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="536" r="18" fill="#2b4a6f"/>
+<text x="54" y="544" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="88" y="530" font-size="22" font-weight="700" fill="#1d2b3a">March 2026: Head office returns to</text>
+<text x="88" y="558" font-size="22" font-weight="700" fill="#1d2b3a">Nishi-Shinjuku</text>
+<path d="M300 581 V605" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="610" width="560.0" height="106" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="663" r="18" fill="#c08a1e"/>
+<text x="54" y="671" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="88" y="644" font-size="22" font-weight="700" fill="#1d2b3a">June 2026: Decides to sell for 32.5 billion</text>
+<text x="88" y="672" font-size="22" font-weight="700" fill="#1d2b3a">yen</text>
+<text x="88" y="698" font-size="20" fill="#5b6470">Buyer: Mori Trust</text>
+</svg>

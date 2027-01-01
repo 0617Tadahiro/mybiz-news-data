@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 442" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="442" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">How long the news took to get out</text>
+<rect x="20" y="70" width="560.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="109" r="18" fill="#2b4a6f"/>
+<text x="54" y="117" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="104" font-size="22" font-weight="700" fill="#1d2b3a">Around Dec. 24: Heavy snow begins</text>
+<text x="88" y="130" font-size="20" fill="#5b6470">Roads and mobile phones are cut</text>
+<path d="M300 153 V177" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="182" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<circle cx="54" cy="235" r="18" fill="#2b4a6f"/>
+<text x="54" y="243" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="88" y="216" font-size="22" font-weight="700" fill="#1d2b3a">Morning of Dec. 27: An avalanche buries</text>
+<text x="88" y="244" font-size="22" font-weight="700" fill="#1d2b3a">the village</text>
+<text x="88" y="270" font-size="20" fill="#5b6470">People from nearby villages dig by hand</text>
+<path d="M300 293 V317" stroke="#2b4a6f" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="322" width="560.0" height="106" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<circle cx="54" cy="375" r="18" fill="#c08a1e"/>
+<text x="54" y="383" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="88" y="356" font-size="22" font-weight="700" fill="#1d2b3a">Dec. 31: The authorities learn the</text>
+<text x="88" y="384" font-size="22" font-weight="700" fill="#1d2b3a">location</text>
+<text x="88" y="410" font-size="20" fill="#5b6470">Four days after the avalanche</text>
+</svg>

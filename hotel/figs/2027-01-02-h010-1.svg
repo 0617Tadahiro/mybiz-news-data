@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 428" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="428" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">ワシントン州で配れるもの、配れないもの</text>
+<rect x="20" y="70" width="560.0" height="104" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="70" width="12.0" height="104" rx="4" fill="#2b4a6f"/>
+<text x="50" y="104" font-size="22" font-weight="700" fill="#1d2b3a">最初から配れない：小さなプラスチック容器</text>
+<text x="50" y="130" font-size="20" fill="#5b6470">6オンス（約177ミリリットル）未満のシャンプー</text>
+<text x="50" y="156" font-size="20" fill="#5b6470">など</text>
+<rect x="20" y="188" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="188" width="12.0" height="52" rx="4" fill="#2b4a6f"/>
+<text x="50" y="222" font-size="22" font-weight="700" fill="#1d2b3a">頼まれれば渡せる：同じ小さな容器</text>
+<rect x="20" y="254" width="560.0" height="80" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="254" width="12.0" height="80" rx="4" fill="#2b4a6f"/>
+<text x="50" y="288" font-size="22" font-weight="700" fill="#1d2b3a">配れる：紙などで包んだもの、詰め替え式の</text>
+<text x="50" y="316" font-size="22" font-weight="700" fill="#1d2b3a">容器</text>
+<rect x="20" y="348" width="560.0" height="52" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="348" width="12.0" height="52" rx="4" fill="#2b4a6f"/>
+<text x="50" y="382" font-size="22" font-weight="700" fill="#1d2b3a">対象外：歯ブラシ、シャワーキャップ</text>
+</svg>

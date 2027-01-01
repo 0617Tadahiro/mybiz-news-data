@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 484" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="484" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">ANAの会員資格ごとにもらえる IHG の泊数</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">ダイヤモンド＋More</text>
+<rect x="20" y="100" width="495.6" height="34" rx="4" fill="#c08a1e"/>
+<text x="526" y="125" font-size="22" font-weight="700" fill="#c08a1e">68泊</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">ダイヤモンド</text>
+<rect x="20" y="182" width="277.0" height="34" rx="4" fill="#2b4a6f"/>
+<text x="307" y="207" font-size="22" font-weight="700" fill="#1d2b3a">38泊</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">プラチナ</text>
+<rect x="20" y="264" width="145.8" height="34" rx="4" fill="#2b4a6f"/>
+<text x="176" y="289" font-size="22" font-weight="700" fill="#1d2b3a">20泊</text>
+<text x="20" y="336" font-size="20" fill="#1d2b3a">ブロンズ</text>
+<rect x="20" y="346" width="72.9" height="34" rx="4" fill="#2b4a6f"/>
+<text x="103" y="371" font-size="22" font-weight="700" fill="#1d2b3a">10泊</text>
+<text x="20" y="418" font-size="20" fill="#1d2b3a">資格なし</text>
+<rect x="20" y="428" width="36.4" height="34" rx="4" fill="#2b4a6f"/>
+<text x="66" y="453" font-size="22" font-weight="700" fill="#1d2b3a">5泊</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 444" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="444" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">How often buildings are now checked</text>
+<rect x="20" y="70" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="70" width="12.0" height="106" rx="4" fill="#2b4a6f"/>
+<text x="50" y="104" font-size="22" font-weight="700" fill="#1d2b3a">Every year: night bars, schools, nursing</text>
+<text x="50" y="132" font-size="22" font-weight="700" fill="#1d2b3a">homes</text>
+<text x="50" y="158" font-size="20" fill="#5b6470">Crowded places with the highest risk</text>
+<rect x="20" y="190" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="190" width="12.0" height="106" rx="4" fill="#2b4a6f"/>
+<text x="50" y="224" font-size="22" font-weight="700" fill="#1d2b3a">Every 3 years: restaurants and hotels</text>
+<text x="50" y="252" font-size="22" font-weight="700" fill="#1d2b3a">with fire detection</text>
+<text x="50" y="278" font-size="20" fill="#5b6470">80 places in Crans-Montana</text>
+<rect x="20" y="310" width="560.0" height="106" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<rect x="20" y="310" width="12.0" height="106" rx="4" fill="#2b4a6f"/>
+<text x="50" y="344" font-size="22" font-weight="700" fill="#1d2b3a">Every 5 years: shops such as</text>
+<text x="50" y="372" font-size="22" font-weight="700" fill="#1d2b3a">hairdressers</text>
+<text x="50" y="398" font-size="20" fill="#5b6470">Places with a low risk</text>
+</svg>
