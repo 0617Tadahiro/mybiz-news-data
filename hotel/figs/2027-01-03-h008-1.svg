@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 352" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="352" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">育成就労で受け入れられる人数（常勤職員9〜30人</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">の宿）</text>
+<text x="20" y="122" font-size="20" fill="#1d2b3a">基本</text>
+<rect x="20" y="132" width="165.2" height="34" rx="4" fill="#2b4a6f"/>
+<text x="195" y="157" font-size="22" font-weight="700" fill="#1d2b3a">9人</text>
+<text x="20" y="204" font-size="20" fill="#1d2b3a">優良と認められた宿</text>
+<rect x="20" y="214" width="330.4" height="34" rx="4" fill="#2b4a6f"/>
+<text x="360" y="239" font-size="22" font-weight="700" fill="#1d2b3a">18人</text>
+<text x="20" y="286" font-size="20" fill="#1d2b3a">優良で、地方に本店があり、優良な機関の支援を受ける宿</text>
+<rect x="20" y="296" width="495.6" height="34" rx="4" fill="#c08a1e"/>
+<text x="526" y="321" font-size="22" font-weight="700" fill="#c08a1e">27人</text>
+</svg>

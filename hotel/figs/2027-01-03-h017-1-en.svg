@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="290" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">How Edinburgh splits the rest of its visitor</text>
+<text x="20" y="66" font-size="24" font-weight="700" fill="#1d2b3a">levy</text>
+<text x="20" y="122" font-size="20" font-weight="700" fill="#1d2b3a">Three areas of spending</text>
+<rect x="20" y="134" width="306.0" height="44" rx="3" fill="#2b4a6f"/>
+<rect x="328" y="134" width="194.0" height="44" rx="3" fill="#c08a1e"/>
+<rect x="524" y="134" width="54.0" height="44" rx="3" fill="#8fa6bf"/>
+<rect x="20" y="192" width="20.0" height="20" rx="3" fill="#2b4a6f"/>
+<text x="50" y="209" font-size="20" fill="#1d2b3a">City upkeep 55%</text>
+<rect x="20" y="220" width="20.0" height="20" rx="3" fill="#c08a1e"/>
+<text x="50" y="237" font-size="20" fill="#1d2b3a">Culture, heritage and events 35%</text>
+<rect x="20" y="248" width="20.0" height="20" rx="3" fill="#8fa6bf"/>
+<text x="50" y="265" font-size="20" fill="#1d2b3a">Destination management 10%</text>
+</svg>

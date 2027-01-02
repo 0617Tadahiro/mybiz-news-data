@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 402" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="402" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Jet fuel price per gallon in 2026</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">Feb. 27 (day before the war)</text>
+<rect x="20" y="100" width="226.0" height="34" rx="4" fill="#2b4a6f"/>
+<text x="256" y="125" font-size="22" font-weight="700" fill="#1d2b3a">2.43 dollars</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">March 6</text>
+<rect x="20" y="182" width="318.1" height="34" rx="4" fill="#2b4a6f"/>
+<text x="348" y="207" font-size="22" font-weight="700" fill="#1d2b3a">3.42 dollars</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">Oct. 15</text>
+<rect x="20" y="264" width="412.0" height="34" rx="4" fill="#c08a1e"/>
+<text x="442" y="289" font-size="22" font-weight="700" fill="#c08a1e">4.43 dollars</text>
+<text x="20" y="336" font-size="20" fill="#1d2b3a">Dec. 29 (before the new strikes)</text>
+<rect x="20" y="346" width="241.8" height="34" rx="4" fill="#2b4a6f"/>
+<text x="272" y="371" font-size="22" font-weight="700" fill="#1d2b3a">2.60 dollars</text>
+</svg>

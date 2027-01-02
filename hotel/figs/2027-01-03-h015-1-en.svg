@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="320" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Foreign tourist arrivals in India</text>
+<text x="20" y="90" font-size="20" fill="#1d2b3a">2023</text>
+<rect x="20" y="100" width="406.8" height="34" rx="4" fill="#2b4a6f"/>
+<text x="437" y="125" font-size="22" font-weight="700" fill="#1d2b3a">9.52 million</text>
+<text x="20" y="172" font-size="20" fill="#1d2b3a">2024</text>
+<rect x="20" y="182" width="425.2" height="34" rx="4" fill="#2b4a6f"/>
+<text x="455" y="207" font-size="22" font-weight="700" fill="#1d2b3a">9.95 million</text>
+<text x="20" y="254" font-size="20" fill="#1d2b3a">2025</text>
+<rect x="20" y="264" width="391.0" height="34" rx="4" fill="#c08a1e"/>
+<text x="421" y="289" font-size="22" font-weight="700" fill="#c08a1e">9.15 million</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 523" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="523" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">Ottilaの76%はこうして動く</text>
+<rect x="20" y="74" width="226.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<text x="133" y="109" font-size="22" font-weight="700" fill="#1d2b3a" text-anchor="middle">アドベンチャー</text>
+<text x="133" y="135" font-size="20" fill="#5b6470" text-anchor="middle">東京の上場会社</text>
+<rect x="354" y="74" width="226.0" height="78" rx="10" fill="#eef3f9" stroke="#2b4a6f" stroke-width="3"/>
+<text x="467" y="109" font-size="22" font-weight="700" fill="#1d2b3a" text-anchor="middle">Ottilaの株主</text>
+<text x="467" y="135" font-size="20" fill="#5b6470" text-anchor="middle">残り24%を持つ</text>
+<rect x="187" y="244" width="226.0" height="132" rx="10" fill="#fdf3dc" stroke="#c08a1e" stroke-width="3"/>
+<text x="300" y="279" font-size="22" font-weight="700" fill="#1d2b3a" text-anchor="middle">Ottila</text>
+<text x="300" y="307" font-size="22" font-weight="700" fill="#1d2b3a" text-anchor="middle">International</text>
+<text x="300" y="333" font-size="20" fill="#5b6470" text-anchor="middle">旅行会社6,200社に</text>
+<text x="300" y="359" font-size="20" fill="#5b6470" text-anchor="middle">卸す</text>
+<path d="M250 93 L348 93" stroke="#2b4a6f" stroke-width="4" fill="none" marker-end="url(#a)"/>
+<path d="M350 133 L252 133" stroke="#2b4a6f" stroke-width="4" fill="none" marker-end="url(#a)"/>
+<path d="M133 156 L260 238" stroke="#2b4a6f" stroke-width="4" fill="none" marker-end="url(#a)"/>
+<circle cx="294" cy="93" r="17" fill="#c08a1e" stroke="#fff" stroke-width="3"/>
+<text x="294" y="100" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<circle cx="306" cy="133" r="17" fill="#c08a1e" stroke="#fff" stroke-width="3"/>
+<text x="306" y="140" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<circle cx="190" cy="193" r="17" fill="#c08a1e" stroke="#fff" stroke-width="3"/>
+<text x="190" y="200" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<circle cx="37" cy="417" r="15" fill="#c08a1e"/>
+<text x="37" y="424" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="62" y="424" font-size="20" fill="#1d2b3a">1,273万ドルを払う</text>
+<circle cx="37" cy="454" r="15" fill="#c08a1e"/>
+<text x="37" y="461" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="62" y="461" font-size="20" fill="#1d2b3a">株の76%を渡す</text>
+<circle cx="37" cy="491" r="15" fill="#c08a1e"/>
+<text x="37" y="498" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="62" y="498" font-size="20" fill="#1d2b3a">グループに入れ、ホテルの在庫を使う</text>
+</svg>

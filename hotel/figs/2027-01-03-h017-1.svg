@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 258" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b4a6f"/></marker></defs>
+<rect width="600" height="258" fill="#fff"/>
+<text x="20" y="34" font-size="24" font-weight="700" fill="#1d2b3a">エディンバラの負担金の分け方</text>
+<text x="20" y="90" font-size="20" font-weight="700" fill="#1d2b3a">3つの使い道</text>
+<rect x="20" y="102" width="306.0" height="44" rx="3" fill="#2b4a6f"/>
+<rect x="328" y="102" width="194.0" height="44" rx="3" fill="#c08a1e"/>
+<rect x="524" y="102" width="54.0" height="44" rx="3" fill="#8fa6bf"/>
+<rect x="20" y="160" width="20.0" height="20" rx="3" fill="#2b4a6f"/>
+<text x="50" y="177" font-size="20" fill="#1d2b3a">街の手入れ・設備 55%</text>
+<rect x="20" y="188" width="20.0" height="20" rx="3" fill="#c08a1e"/>
+<text x="50" y="205" font-size="20" fill="#1d2b3a">文化・遺産・催し 35%</text>
+<rect x="20" y="216" width="20.0" height="20" rx="3" fill="#8fa6bf"/>
+<text x="50" y="233" font-size="20" fill="#1d2b3a">観光客の案内や分散 10%</text>
+</svg>
